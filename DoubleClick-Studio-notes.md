@@ -31,7 +31,7 @@ From John:
 * This template can then be populated by Emma or the traffic team
 * [Here are more detailed notes on creating DFP templates](#dfp-template-notes) 
 
-####Celtra
+####N.b. Celtra
 * These are ads that Amrit and Erlen create, for mobile devices. 
 * Our designers create ads and pass the script tags to Emma
 
@@ -39,7 +39,7 @@ From John:
 
 #Creating Ads
 
-* You can git pull to pull in all the latest branches from the ad repo
+* Git pull to grab the latest branches from the ad repo
 
 * Create a branch to work on your ad - e.g. ad-brandname-mpu-11/15
 
@@ -248,7 +248,7 @@ Now I can run the grunt command and it will work, as I have all the necessary pa
 ##Working in the DoubleClick studio
 
 * Use the TimeInc UK account
-* We create new advertiser as and when required
+* We create new advertiser as and when required. We need to send an email to traffic (Lisa) asking for an association to be made for the new advertiser. 
 * Then within each advertiser listing, there are campaigns and adverts
 * The ads have a specific naming convention - e.g. p1v1.2 - phase = if it's the next phase of content updates. v = client updates (e.g. v2, after the client requested an amend). 2 = our team's updates, for if we spot something and make our own tweak, independent of the client asking. 
 
@@ -260,7 +260,7 @@ You can also check how the ad looks in the preview pane. You should send the pre
 
 Also the 'show details' tab is cool as you can check tracking and that buttons work. Also check the exits tab - this should confirm there is an exit when you click on an exit point, but it's traffic who actually fill in the exit URL.
 
-We then publish from our end, and email Emma to let her know that we've pushed the ad to her and the creative name. Emma then sets it up and publishes from her end too. 
+We then publish from our end, and email Emma to let her know the advertiser name, also that we've pushed the ad to her and the creative name. Emma then sets it up and publishes from her end too - if there is an 1x1 impression tracker supplied by the client, Emma adds it via DFP. 
 
 ####More detailed DoubleClick instructions
 
