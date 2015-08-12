@@ -330,3 +330,8 @@ So on the occasions where we have to create ad templates directly into DFP:
 * You use inline styling in the template.
 * You can also use raw javaScript, but you can't use jquery.
  
+
+##Chat with Lee re: serving ads
+When traffic set up the systems to serve ads we build, they will typically serve these same ads to desktops and to tablets together. So your ad (e.g. the Surf lightbox I built) should work fine when viewed on both large desktop, small desktop, and tablet dimensions without breaking. 
+
+Traffic would also serve responsive ads separately to smaller devices - this could well be the same code you wrote for the desktop/tablets, but it of course needs to look great on mobile devices. 
