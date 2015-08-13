@@ -1,0 +1,245 @@
+
+#Treehouse JavaScript notes
+
+`JavaScript is made up of objects`
+
+* Numbers are one type of object
+* Strings are another type of object
+
+You can grab return values and add them to variables. 
+
+	var visitor = prompt('What is your name?');
+
+You can access the variable to update the variable - in order to make your code easier to read. 
+
+	var visitor = prompt('What is your name?');
+	var message = 'Hello' + visitor + '. Welcome to Treehouse.';
+	message += 'We\'re glad to see you, ';
+	message += visitor;
+	message += '. Drop by again soon.';
+	document write(message);
+	
+#MDN - the Mozilla Developer Network
+
+The MDN is a key resource for JavaScript developers when it comes to improving their grasp of JavaScript. 
+
+MDN tells you all about methods and properties that objects have for instance. We'll use MDN to read up on strings. 
+
+Strings are objects - that have properties for example. E.g. you can check the value of it's length property. 
+
+	var phrase = 'Hi';
+	phrase.length;
+	// Properties are dynamic and can change (e.g. if you changed the phrase to have more than two letters, the length would update too).
+	
+The MDN sometimes uses acurate but overly complex language to explain things: 
+
+	String.prototype.toLowerCase();
+	// E.g. this actually just means string.toLowerCase();
+	
+So we could use this string method in our code: 
+
+	phrase.toLowerCase();
+	// Notes that this is another case of returning a value - running this method returns a string with the value of the phrase in lower case letters. 
+	// However, it's worth noting that this method doesn't update the original variable. So if you do: 
+	document.write(phrase);
+	// It would still be 'Hi'; 	
+
+So when we programme with JavaScript, we are often using `objects` - for example;
+
+	* A string
+	* The document
+	* The browser's console
+	
+N.b. the document: 
+`The HTML DOM Document. In the HTML DOM object model, the document object represents your web page. The document object is the owner of all other objects in your web page. If you want to access objects in an HTML page, you always start with accessing the document object.`
+	
+Objects have properties (which are kind of like variables for an object, which hold information about the object).
+
+They also have methods
+	
+### Quick demo project
+
+You should test regularly, ideally after each line of your code, to check it's working as expected. Don't test everything all in one go at the end, makes it much harder to debug (although Firebug helps with error messages).
+
+	var job = prompt('What\'s your job?');
+
+	var years = prompt('Name a number');
+
+	var quality = prompt('Describe your programming skills');
+
+	alert('You\'re done!');
+	var story = 'If you are a ';
+	story+= job + ', ';
+	story+= 'then you have to have at least ' + years;
+	story+= ' years experience or you\'ll only ever be an ';
+	story+= quality + ' ' + job + ' for the rest of your life';
+	alert(story);
+
+##Working with numbers
+
+	
+	var secsPerMin = 60;
+	var minsPerHour = 60;
+	var HoursPerDay = 24;
+	var daysPerYear = 365;
+	var age = prompt('What\'s your age?');
+	var secsPerLife = secsPerMin * minsPerHour * HoursPerDay * daysPerYear * age;
+	var message = 'You\'ve been alive for ' + secsPerLife + 'seconds';
+	alert(message);
+	
+##Be careful - when you retrive input from a user, number inputs are often retrieved as strings. 
+
+So it's a good idea to convert strings that contain number characters into real numbers. So if a user input (e.g. in a form field, or a prompt) asks their age, deal with this in your js code. 
+
+JavaScript has a few methods for doing  this conversion. 
+
+	parseInt() - to convert a string that contains number characters to a whole number. So you give it a string, and it returns an integer value. 
+	
+	parseFloat() - to convert to a floating number. 
+	
+	N.b. if you pass in a string that contains number characters and letters, only the number characters get converted. 
+	
+	e.g. parseFloat('1.89 light years away');
+	// 1.89
+	
+	However if the string begins with letters rather than number characters, you get NaN - the parseInt and parseFloat methods look at the start of the string for the number characters. 
+	parseInt('That is so 2004');
+	// NaN
+	
+**So if you are dealing with user inputs and want to use their inputs to do maths, always convert their inputs to real numbers using parseInt or parseFloat**
+
+##The Math Object
+
+You can use the math object to create random numbers. 
+
+The Math Object can be explored on the MDN - it has all kinds of properties and methods. 
+	
+e.g. Math.round(); or Math.random();
+
+Math.random is used lots to add spice and variety to JavaScript apps. Math.random selects a floating number between 0 and 1 (**but never 1**). 
+
+In javaScript and in programming languages in general, code runs inside out - so in this example, Math.random() * 6 is evaluated first, then the Math.floor method: 
+
+	Math.floor( Math.random() * 6 )
+	// This code will always provide a random number between 0 and 5.
+	// If you wanted a random number between 0 and 6, it'd be: 
+	Math.floor( Math.random() * 6 ) + 1
+	
+	//Example code to generate random number and print out result
+	var input = prompt('Please input a number');
+	var topNumberPossible = parseInt(input);
+	var randomNumber = Math.floor( Math.random() * topNumberPossible ) + 1;
+	var message = "<p>" + randomNumber + " is a number between 1 and " + topNumberPossible + ".</p>";
+	document.write(message);
+	
+The following code produces a random number from 1 to 6 and stores it inside a variable named dieRoll:
+
+	var dieRoll = Math.floor( Math.random() * 6 ) + 1;
+	
+#Decision Making
+
+Programmers use conditional statements to control the flow of their programmes, and make them respond differently depending on conditions inside the programme. 
+
+The most important part of the conditional is the condition (i.e. the test) itself. 
+
+No matter how complex your condition, the computer will always judge your condition on simply whether it is *true* or *false*.
+
+`True and false are booleans - a third type of value (along with strings and numbers) that are vital in javaScript.`
+
+javaScript provides all kind of comparison operators to help you see if conditions are true or false (<, >, >= etc)
+
+Conditionals never have a ; after the closing }
+
+	if(condition) {
+		// Code will run if condition met, otherwise nothing happens and programme continues
+	}
+	
+We can also provide code that runs only if the condition is false (this is often used by devs, as a fallback for when if conditions are not met)
+
+	if(condition) {
+		// Run this code
+	} else {
+		// If condition not met, run this instead
+	}
+	
+Few oddities: 
+
+	("3" == 3)
+	// This is true surprisingly, as the javaScript interpretor converts the first 3 to an integer when there is a == symbol used (i.e. the equality operator, which makes some allowances for different types of values). 
+	
+	(3 < 'apple');
+	// Would be true, as you can compare numbers and letters, and letters always come after numbers. 
+	
+	("3" === 3)
+	// False. Here we use the strict equality operator, which compares the type as well as the value. 
+	
+`Professional javaScript programmers tend to use the strict operator more (===), as it gives them more control`. - just using the equality operator can get you into trouble. 
+
+`It's also better to use the !==` strict not operator rather than != for the same reasons as above. 
+
+**So err on the strict side when making comparisons.**
+
+###Random number guessing script
+
+Example that uses assigning a returned value to a variable, the Math object, parseInt, a conditional, and concatonation.  
+
+	var randomNumber = Math.floor( Math.random() * 6 ) + 1;
+	var guess = prompt('Pick a number between 1 and 6');
+	if (parseInt(guess) === randomNumber) {
+	alert('You guessed right!');
+	} else {
+		alert('Sorry, the number was actually ' + randomNumber + '. Bye!');
+	}
+	
+###Boolean values
+
+You can assign a boolean value to a variable, just like you can a string or number. This is a common way to keep track of a certain condition through a programme. 
+
+This code demonstrates asssigning a boolean value to a variable. Though the code below seems longwinded compared to the code previous, it actually makes our programme more flexible, as it allows us to respond to multiple conditional outcomes.  
+
+	
+	var correctGuess = false;
+	
+	var randomNumber = Math.floor( Math.random() * 6 ) + 1;
+	
+	var guess = prompt('Pick a number between 1 and 6');
+	
+	if (parseInt(guess) === randomNumber) {
+		correctGuess = true;
+	}
+	
+	if (correctGuess) {
+		alert('You guessed right!');
+	} else {
+		alert('Sorry, the number was actually ' + randomNumber + '. Bye!');
+	}
+
+`if (correctGuess) is shorthand for if(correctGuess === true)`
+
+####else if clause
+
+`javaScript allows us to have multiple outcomes using else if clauses`
+
+	if() {
+	
+	} else if() {
+		// No limit to the number of else if clauses you can have (that get run if the first if condition is false)
+	} else if() {
+		// If any of these else if conditions are met, the code executes and all subsequent else if (or fallback else) code is skipped
+	} else {
+		// This is an optional fallback
+	}
+
+
+
+
+	
+
+	
+	
+
+	
+
+
+
+	
