@@ -337,8 +337,9 @@ When traffic set up the systems to serve ads we build, they will typically serve
 Traffic would also serve responsive ads separately to smaller devices - this could well be the same code you wrote for the desktop/tablets, but it of course needs to look great on mobile devices. 
 
 ##Chat with Emma re: ads
-The same adverts get served to desktop and tablets, no differentation is made. So make sure the ad scales well onto tablets. 
-When it comes to ads expanding, this is something I set up at my end, also when it falls back to an MPU, this is something I set up at my end (see Surf for example of this). 
-Mobile ads are only served to the mobile websites which we run (e.g. Now Magazine and a bunch of other magazines have separate desktop and mobile websites, rather than responsive websites!). So just make sure that mobile ads look good at all mobile-like screen sizes. 
-Emma is setting up a test page in Studio/DFP to check that we can serve Doubleclick Studio creatives to mobiles - if not, we might have to call Acceleration. 
-With the Surf mobile ad, it was just a takeover - so takes over the whole screen (targetted to each site visitor just once), but when they click the cross, it disappears, as opposed to falling back to an ad slot (as happened with the Surf desktop/tablet ad).  
+
+* The same adverts get served to desktop and tablets, no differentation is made. So make sure the ad scales well onto tablets. 
+* When it comes to ads expanding, this is something I set up at my end, also when it falls back to an MPU, this is something I set up at my end (see Surf for example of this). 
+* Mobile ads are only served to the mobile websites which we run (e.g. Now Magazine and a bunch of other magazines have separate desktop and mobile websites, rather than responsive websites!). So just make sure that mobile ads look good at all mobile-like screen sizes. 
+* Emma is setting up a test page in Studio/DFP to check that we can serve Doubleclick Studio creatives to mobiles - if not, we might have to call Acceleration. 
+* With the Surf mobile ad, it was just a takeover - so takes over the whole screen (targetted to each site visitor just once), but when they click the cross, it disappears, as opposed to falling back to an ad slot (as happened with the Surf desktop/tablet ad).
