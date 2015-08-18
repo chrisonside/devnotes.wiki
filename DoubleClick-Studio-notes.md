@@ -344,3 +344,4 @@ Traffic would also serve responsive ads separately to smaller devices - this cou
 * Emma is setting up a test page in Studio/DFP to check that we can serve Doubleclick Studio creatives to mobiles - if not, we might have to call Acceleration. 
 * With the Surf mobile ad, it was just a takeover - so takes over the whole screen (targetted to each site visitor just once), but when they click the cross, it disappears, as opposed to falling back to an ad slot (as happened with the Surf desktop/tablet ad).
 * Mobile ads - test on safari on IOS (iphone, itouch, ipad). Also Android devices (which use the Android browser, like Chrome, based on Webkit - or if they are Google android devices, they will use Chrome for Android).
+* Emma wants me to set up a test page in DoubleClick studio which she can test with, to see if the mobile ad expands fine via DFP. 
