@@ -229,17 +229,118 @@ This code demonstrates asssigning a boolean value to a variable. Though the code
 	} else {
 		// This is an optional fallback
 	}
-
-
-
-
 	
 
-	
-	
+#else if example, with nested if statements and booleans
 
+	var correctGuess = false;
+	var randomNumber = Math.floor(Math.random() * 6 ) + 1;
+	var guess = prompt('I am thinking of a number between 1 and 6. What is it?');
+ 
+	if ( parseInt(guess) === randomNumber) {
+    correctGuess = true;
+	} else if ( parseInt(guess) > randomNumber ) {
+    var guessLower = prompt('Sorry that\'s wrong - the number I\'m thinking of is lower that your first guess. Try once more!');
+    // Nested if statement
+    if (parseInt(guessLower) === randomNumber) {
+      correctGuess = true;
+    }
+	} else if (parseInt(guess) < randomNumber) {
+    var guessHigher = prompt('Sorry that\'s wrong - the number I\'m thinking of is higher that your first guess. Try once more!');
+    if(parseInt(guessHigher) === randomNumber){
+      correctGuess = true;
+    }
+    }
+
+	if( correctGuess ) {
+    	document.write('Nice one, you 	guessed the number');
+	} else {
+    document.write('<p>Sorry. The number was ' + randomNumber + '.</p>');
+	}
+
+###Combining multiple tests into a single condition
+
+This is easy using the and operator '&&' (both conditions need to be true, or the code won't run).
+
+	( 20 < age && age < 30)
+
+* Each condition is treated seperately. 
+* Then the && operator steps in and combines the two booleans. 
+
+Likewise, we have an or operator `||` - where one of the conditions has to be true for the code to run. 
+
+`There's no limit to the number of && operators you can string together`
+
+`You can also string together multiple || operators`
+
+
+#Functions
+
+JavaScript sometimes called a functional programming langauges, as functions are at it's heart. 
+
+Simply, functions are a set of instructions that you want to run over and over again. 
+
+They have a good example of providing instructions to assistant to get coffee. You declare the function (i.e. give instructions), and then each day, invoke the function (go and get me my coffee)
+
+function goToCoffeeShop() {
+
+}
+// Remember, no semi-colon after a function's closing curly bracket
+
+goToCoffeeShop();
+// The () are what call the function and activate its programming
+
+It's common for devs to put functions at the top of their file. Remember that the function won't be run immediately, rather memorised by the browser ready for later use (just as your assistant memorised your coffee instructions).
+
+Cool thing about functions is that you can repeat that code over and over again. 
+
+`There's another way you can create a function, called a function expression.` This is a very common technique which allows you to assign a function to a variable. 
+
+	var alertRandom = function() {
+		 var randomNumber = Math.floor( Math.random() * 6 ) + 1;
+		 alert(randomNumber); 
+	};
+	// We end function expressions with semi colons, weird!
+
+// Notice that with function expressions, there is no name after the function keyword - it's an annoymous function, with the name coming from the variable. 
+
+You can call a function expression in exactly the same way as a function declaration. alertRandom(); 
+
+Function declarations vs function expressions <https://javascriptweblog.wordpress.com/2010/07/06/function-declarations-vs-function-expressions/>
+
+##Functions break the top to bottom flow of your code.
+
+The javaScript interpretor (of the browser) jumps around your javaScript when you use functions. 
+
+	var alertRandom = function() {
+		 var randomNumber = Math.floor( Math.random() * 6 ) + 1;
+		 alert(randomNumber); 
+	};
 	
-
-
-
+	alertRandom();
+	// JavaScript interpretor will jump up the page to now execute the function (and when it gets there, it has to jump off to execute some built in javaScript functions too!)
 	
+Functions are used all the time in javaScript programmes, and it's very common to have one function call another function, which calls another function, and so on. In this case, `as each funtion completes, it returns to the function that called it.` That is why lots of devs like to organise their functions at the top of their scripts - grouping them together makes the code easy to organise and read. 
+
+##Getting information from a function
+It's very very common to `return a value from a function' as opposed to just doing something in a function (like printing a random number). If you return a value from a number, there are all sorts of options open to you as to what to do with that value (the flexibility is great).
+
+So you use the `return` keyword.
+
+`When the browser's JavaScript interpretor comes across the return keyword, it leaves the function, and provides the value following the keyword!`
+
+	var getRandomNumber = function() {
+		 var randomNumber = Math.floor( Math.random() * 6 ) + 1;
+		 alert(randomNumber); 
+	};
+	
+	var dieRoll = getRandomNumber();
+	// E.g. we can store the value in a variable which we can use later
+	
+It's super common to create functions that return a value (rather than just do something, like print an alert). E.g. you might have a function which finds total cost, taking into account VAT, discounts etc and then use that value for various tasks, like printing the price on a website, or adding to a person's online bill. 
+
+`It's possible for a function to have more than one return statement in it, by using conditionals - but only one value will be returned. You cannot return multiple things at once!!!`
+
+So a function can only return a single value: a variable, a string, a number, a Boolean value, and so on.
+
+`The return keyword should really be the last thing in a function, as the JavaScript interpretor will exit immediately upon seeing this keyword.`
