@@ -1,0 +1,53 @@
+####Avoid global variables - fine to repeatedly set them locally within functions
+Try and avoid setting global variables - it's much better to set them in a function, otherwise you might cause issues with your programme by global variables causing havoc.
+
+It's much better to set variables within functions, so just give them a local scope. And don't worry about any performance dip by setting the variable each time you run the function - this performance hit will be absolutely negligible, and it's so much better to set the variable each time within a function than pollute the global programme with a global variable. 
+
+####Deciding between a prototype and regular function
+
+So when you say: 
+
+	var custom = new Custom();
+	
+you are setting the custom variable as an instance of the Custom entity. 
+
+Then within the Custom entity, if a function relates directly to the Custom entity it should be a prototype - if however it could just be a standalone function regardless of the Custom entity, then just make it a normal function. 
+
+If you want to access any of the functions in the Custom entity from elsewhere in the programme (e.g. from elsewhere in your main.js file), you'd need that function to be a prototype, as then you can reference it via Custom (e.g. custom.functionName) 
+
+####Decoding JSON in PHP
+So when you do a curl to get data from an API, it simply returns a long `string` of data (e.g. '{"intro": ["one", "two"]}') - the string in many cases might just happen to be in json format.  
+
+However, in PHP it's only when you run `json_decode($data)` that this string now becomes a PHP object, which you can then work with to target certain properties. 
+
+	// So after something like $data = json_decode($data), we now have a php object along the lines of:
+	
+	$data
+		intro
+			Array
+				"one"
+				"two"
+	 
+	
+	So you can now do things like: 
+	$data->intro[1];
+	 
+	Where $data is the object, intro is the array, and [1] is an element in that array. 
+	
+####Sliders in javascript
+My code for the Boots ads worked, however Ed approaches sliders/carousels different code wise. 
+
+Whereas I had functions which said showNextSlide or showPreviousSlide, both with lots of code inside them, often similar or repeated, `Ed would have one main function which would get you to any slide you wanted`. Then, his click events on the next and previous buttons would simply call that one function, but simply passing in -1 or +1. Saves code and is much more flexible. 
+
+#####New sites in WADE
+Add a new site in My Sites->Network Admin->Sites
+
+Then within each site, you can add categories and tags
+
+For each post, you can only have one feature image. If you select a gallery format though, you can have lots of images. 
+
+<http://url-generator.eboucas.dcs-dev-web-01.bfb1.sites.ipcdigital.co.uk/index.html> lets you configure your API call - likely go HTTP, API Version 1, campaign name that gave it when setting up the site, and then add the nodes (one for each category that you set up) - also you can add a filter for each node, so perhaps a tag within that category. Stack your nodes and filters up, then click go, and your API call URL will be generated. 
+
+You can add tags and categories on the fly, so at the same time you are adding a new post. 
+
+  
