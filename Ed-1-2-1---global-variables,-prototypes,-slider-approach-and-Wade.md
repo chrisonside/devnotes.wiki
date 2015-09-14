@@ -39,7 +39,7 @@ My code for the Boots ads worked, however Ed approaches sliders/carousels differ
 
 Whereas I had functions which said showNextSlide or showPreviousSlide, both with lots of code inside them, often similar or repeated, `Ed would have one main function which would get you to any slide you wanted`. Then, his click events on the next and previous buttons would simply call that one function, but simply passing in -1 or +1. Saves code and is much more flexible. 
 
-#####New sites in WADE
+####New sites in WADE
 Add a new site in My Sites->Network Admin->Sites
 
 Then within each site, you can add categories and tags
