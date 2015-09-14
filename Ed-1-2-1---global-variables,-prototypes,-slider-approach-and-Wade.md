@@ -50,4 +50,12 @@ For each post, you can only have one feature image. If you select a gallery form
 
 You can add tags and categories on the fly, so at the same time you are adding a new post. 
 
+You can add custom fields too. You have to make a call as to whether it's best to add custom fields or have separate posts. For example I was wondering whether to have separate posts for each video within one section (each with it's own ID and title) - however, in this case, as I knew the exact number of videos (3 in this case), it was appropriate to use custom fields. If there was going to be an unconfirmed number of videos, it would have made sense to create them as separate posts and loop through them in my code. 
+
+As we aren't using Wordpress in it's traditional format, if you click on view post, it'll just default to Time Inc's homepage. This is expected. 
+
+We are fine to use the github new site generator project as before - no special configuration is required, we are simply making an API call in our actions class. 
+
+A note on the new site generator template - it's fine to add the correct URL retrospectively (if the PM's don't know it when you start creating your site). It's just a case of remembering to update certain config files before pushing it live. Don't worry about having the wrong URL initially messing up the Jenkins builds - Jenkins doesn't use the URL.  
+
   
