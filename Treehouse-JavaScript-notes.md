@@ -344,3 +344,60 @@ It's super common to create functions that return a value (rather than just do s
 So a function can only return a single value: a variable, a string, a number, a Boolean value, and so on.
 
 `The return keyword should really be the last thing in a function, as the JavaScript interpretor will exit immediately upon seeing this keyword.`
+
+
+#####Inputting data to a function
+
+Extremely common to give info to functions. JavaScript functions accept arguments - these are called parameters. 
+
+Then you can use the parameter inside the function, just like any variable. 
+
+	function goToCoffeeShop(drink) {
+		alert(drink + 'is on the way!');
+	}
+	
+Makes functions more flexible as you can pass different arguments and get different results. 
+
+You `can pass multiple arguments to a function` - each argument is stored in a separate parameter. 
+
+A parameter is a variable in which the function stores information (an argument) passed to it. 
+
+Don't pass too many arguments to a function though, or it gets tedious and bloated when you call the function. Two or three arguments is usually the most passed to any one function. 
+
+N.b. a neat trick you can do with the console - once the browser loads javascript, you can call any function in that javaScript file directly in the console. 
+
+`As programmes become more complex, you end up with multiple functions in your scripts. You also start using javaScript that others have written, like jquery!`
+
+##Scope
+
+JavaScript provides separate scopes for each function, so each function acts like it's own individual universe. This is helpful as it stops variables clashing! (e.g. if you had two variables called width in different functions, they wouldn't clash).
+
+On the other hand, any variables you create in a script that aren't contained in a function, are considered to have 'global scope' and be part of the bigger global universe. 
+
+* All functions can access the global scope, in that all functions can change the value of a variable from the global scope.
+* **But it's generally a bad idea to access global variables in your functions**. It makes tracking down errors harder, and makes your functions dependent on global variables in other parts of a script.
+* Similarly, it means you can't really reuse your functions in other scripts, as they aren't independent and easily reusable, as they depend on global variables from elsewhere in a particular script. 
+
+It's vital to remember: 
+
+* `Always remember to use the var keyword when creating a variable within a function` - otherwise your function is reaching out into the global scope and you might inadvertently overwrite a global variable with the same name. 
+
+
+####Programming defensively and custom error messages. 
+
+`A good dev looks out for ways their code will break. So we will input a custom error message when testing our function.`
+
+A custom error message will ensure that an error is displayed in the console and the programme stops - this is called programming defensively. 
+
+	function getRandomNumber (lower, upper) {
+	if ( isNaN(lower) || isNan(upper) ) {
+		throw new Error('Both arguments must be numbers');
+	}
+	
+	// Otherwise keep running the programme, and return a random number between the two parameters.
+	return Math.floor(Math.random() * (upper - lower + 1)) + lower;
+	
+	}
+
+	// Call the function	console.log(getRandomNumber(2,23));
+		
