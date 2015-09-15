@@ -401,3 +401,70 @@ A custom error message will ensure that an error is displayed in the console and
 
 	// Call the function	console.log(getRandomNumber(2,23));
 		
+
+#Loops, Arrays and Objects
+
+Loops - convenient/powerful way to repeat the same actions a certain number of times, or until a certain condition is true.
+
+Arrays - a way to store multiple pieces of information
+
+Objects - `another way of storing information, by assigning different properties and property values to a variable. You will frequently use objects to exchange data between websites using Ajax and even for communicating with some types of databases`. 
+
+###Loops
+
+#while
+	while(condition) {
+		// execute code
+	}
+	
+**Loops are often used alongside counters.**
+
+	function randomNumber(upper) {
+		return Math.floor( Math.random() * upper ) + 1;
+	}
+	
+	var counter = 0;
+	while (counter < 10) {
+		var randNum = randomNumber(6);
+		document.write(randNum + '');
+		counter+= 1;
+	}
+	
+
+* `You need something in the loop to change` (i.e. some way of breaking out of the loop), such as a variable changing inside the loop (a counter in the example above) - `else you'll get stuck in an infinite/endless loop` - a very bad thing! (and can crash webpages)
+
+* You can also use the `break` keyword to exit a loop. 
+
+The beauty of using a loop, is that it's very flexible - if I wanted 100 random numbers, I could just change the while to be counter < 100. 
+
+When it comes to considering what condition I need to make my code run the right amount of times, I found it's easier to input very small numbers into your code (like 1 or 2) and see what the outcomes and conditions should be. Then you can work up from here (say if you wanted your code to repeat 27 times, you could just apply the same principles that you'd worked out would work for 1 or 2).
+
+#####Important note - how javaScript interpreter runs code
+
+Take the code example above - the javaScript interpreter: 
+* reads through the programme, memorising the function and checking for any syntax errors
+* Only then does it start to run the programme, starting by creating a variable named counter and storing the value 0 in it.
+* It then looks at the while loop, testing the condition. If the condition is satisfied, the interpreter enters the code block, first generating a new random number from 1-6, then writing that number to the page, then adding 1 to the counter variable. Then it goes back to the start of the while counter and checks it again... 
+* It runs that code block over and over until the condition is no longer true. Then the loop ends and the programme continues - in this case, the loop is the last code in this progamme, so that script is done and the programme ends. 
+
+#do while loops
+
+Different as it always runs at least once. 
+
+So it doesn't check the condition until the code block has run at least once. 
+
+	do {
+	
+	} while(condition)
+	
+Then it the condition is true, it runs again and again until the condition is no longer true. 
+	
+#####When would you use a do while? 
+If you wanted to prompt a user for information and make sure the user gives it to you. For example if you wanted to pop open a prompt box saying please give me your email address to the user, and then if they didn't give it to you, as your condition wasn't met, pop open the prompt box again until the correct answer is supplied. 
+
+##Notes on flags
+It's very common for programmers to use variables which hold true or false values - these are known as flags (used to determine the state of a particular condition) - I use these myself when it comes to sliders, setting the isSliderInUse variable to have a value of true when an arrow is pressed, and only setting it back to false after the movement is completed, thereby preventing people double tapping an arrow and breaking the slider code. 
+
+#For loops
+
+`The most popular kind of loop in javascript`
