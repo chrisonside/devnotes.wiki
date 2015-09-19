@@ -468,3 +468,44 @@ It's very common for programmers to use variables which hold true or false value
 #For loops
 
 `The most popular kind of loop in javascript`
+
+* For loops are a little more complicated than do or do while loops, but they do basically the same thing, just differently. 
+
+* `For loops are commonly used where you want actions to run a certain number of times.`
+
+* For loops are also a common way to work with arrays (you'll use for loops frequently to look through all the items in an array, one at a time). 
+
+* The main reason for loops are often used over while loops, is that the `code is much more compact with for loops`
+
+		// note that the first part of a for loop, in this case var counter = 0, only gets run once, when we start using the loop. 
+		for (var counter = 0; counter < 10; counter +=1) {
+		document.write(counter);
+		}
+
+* To make it easier to read for loops, most dev will set the counter as one letter only, to reduce the code. i and j are very popular.
+
+	for( var i = 1; i <= 10; i +=) {
+		document.write(i);
+	}
+
+ 
+##Break statements
+ 
+In each of these loops, while, do while and for, there is some kind of exit condition, whereby when some condition is no longer true, the loop exits. 
+
+`But you can exit a loop differently - JavaScript includes a break statement`, which when encountered in a loop, immediately exits that loop. 
+
+So for instance you might have a while loop that runs ten times, asking someone to guess a number between one and ten, but include a break statement in there should they guess the answer correctly before the loop has to run ten times.
+
+`The break statement works very similarly to how the return statement works in a function. Any code that appears after the break statement will never run.`
+
+#DRY
+`Don't repeat yourself` is a key fundamental of being a decent dev. And `loops` are a great way to help ensure you stick to DRY. 
+
+`JavaScript functions are another way to embrace DRY`
+
+A key skill of any dev is being able to refactor and improve upon code you see, to make it more efficient. 
+
+Often, when you are refactoring code and making it more efficient, you'll use javascript functions. And you often find that those javascript functions are reusable in other scripts or projects - this modular way of thinking is very common in javaScript. 
+
+Here's an example of code that was refactored to make it way more efficient <http://codepen.io/chrisonside/pen/mePpMJ>
