@@ -65,7 +65,3 @@ In javaScript, child (nested) functions can access variables from their parent f
 I had tried to pass a variable to an annoymous function that was bound to a click event. But this would never work, as a annoymous function bound to a click event is expecting an event to be passed to it, so if you passed a variable instead, it would not come out as you expected it to (if you console logged that variable within the annoymous function). As above, there is never a need to do what I was trying, as all child functions can access their parent's variables. 
 
 When it comes to naming jquery variables, whether you add a $ depends on what your script is getting back - so if have `var videoNum = $(this).attr('data-video-no')` this is using jquery, but is returning a simple string. So this is fine as var videoNum. But if you were doing something like `var $videoDiv = $('.video-handle')` this would be appropriate to use a $, as you are getting back a jquery object. 
-
-
-
-string	var videoNum = $(this).attr('data-video-no');
