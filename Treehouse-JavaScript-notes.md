@@ -509,3 +509,346 @@ A key skill of any dev is being able to refactor and improve upon code you see, 
 Often, when you are refactoring code and making it more efficient, you'll use javascript functions. And you often find that those javascript functions are reusable in other scripts or projects - this modular way of thinking is very common in javaScript. 
 
 Here's an example of code that was refactored to make it way more efficient <http://codepen.io/chrisonside/pen/mePpMJ>
+
+#Arrays
+
+`An array is an example of a data structure` - a way to organise and store information.
+
+`A variable is another example of a data structure`.
+
+An array is a very flexible way of storing information - it can store: 
+
+* Any number of elements 
+* Any combination of data types (even other arrays)
+* It's also super flexible as you don't need to know in advance how many things you are going to add to it.
+* And you can add and remove items on the fly as your programme runs
+
+####Creating an array
+
+Use the `var keyword` and `square brackets`.
+
+	// These square brackets indicate what's called an array literal, because there's nothing in it yet, it's an empty array, like a blank piece of paper you can write your shopping list on. 
+	
+	var myShopping = [];
+
+####It's fine to populate an array as you declare it
+When you populate an array, you can `either do it one line`: 
+
+	var shoppingList = ['milk', 'eggs'];
+	
+`Or more commonly, if it's a longer list, break this over several lines so it's easier to read`: 
+
+	var shoppingList = [
+		'milk',
+		'eggs',
+		'butter',
+		'bacon' 
+	];
+	
+Note that JavaScript isn't that fussy about white space or line breaks, but writing things in easy to read format is more for your and other dev benefit. 
+	
+#####Accessing data in an array
+
+With single variables, it's simple to access the data, as the variable's name is a placeholder for the value inside of it. 
+
+Obviously an array is a list of multiple values so to access a single value in that array, we use an `index value`, which is simply a number that indicates the position of that value in the list.  
+
+So think of an array like a numbered list, where to access an item on the list you just call out its number. 
+
+	console.log(shoppingList[0]);
+	
+Note that if you try and access an item that doesn't exist yet, e.g.
+
+	console.log(shoppingList[24]);
+	
+Then it would come back as `undefined` in the console (JavaScripts way of telling us that there isn't anything at index 24 in this array.) 
+
+`One of the great (and vital) things about arrays, is that you can change them programatically` - meaning you can change, add or remove array items within your programme. 
+
+For example a shopping cart array, which starts empty. This could be an array, whereby as customers click on products, your programme adds new items to the shopping cart array.
+
+
+####Adding items to an array - 3 of the most common ways
+
+If you go to the MDN, you can read up on arrays, and you can see for instance the properties of the `Array object`, such as Array.length, and also the methods for the Array object, such as Array.from() and Array.observe()
+
+1). You can even add an item to an array using the length property. 
+	
+	var numbers = [1, 2, 3, 4, 5, 6];
+	
+	numbers[numbers.length] = 7;
+	
+	// Result [1, 2, 3, 4, 5, 6, 7];
+	
+2). A more common/easier way to add an item to the end of an array, is the `push method`.
+
+The push method allows you to add one or more items to the end of an array. 
+
+MDN example: 
+
+	var sports = ['soccer', 'baseball'];
+	var total = sports.push('football', 'swimming');
+	console.log(sports); // ['soccer', 'baseball', 'football', 'swimming'];
+	console.log(total); // 4
+	
+3). To add an item to the beginning of an array - use the javaScript 'unshift method';
+
+	var sports = ['soccer', 'baseball'];
+	var total = sports.unshift('football');
+	console.log(sports); // ['football', 'soccer', 'baseball'];
+	console.log(total); // 3
+	
+##Removing items from an array
+
+1). POP - the opposite of push, where you pop an item off the end of an array. 
+
+`Note that pop() also retrieves the last item from an array, not just removes it:`
+
+	var numbers = [1, 2, 3, 4, 5, 6];
+	numbers.pop();
+	console.log(numbers); [1, 2, 3, 4, 5];
+	var last = numbers.pop();
+	console.log(last); [5];
+
+	
+2). SHIFT - removes first item of an array. 
+
+`Pop and Shift are often used for code where it's a queue of some kind, such as first in first out - known as FIFO`
+
+##Combining Loops and Arrays
+
+Very common to combine loops and arrays - and particularly the use of the `For Loop to iterate through an array`.
+
+	var names = ['chris', 'sarah', 'clive'];
+	for (var i = 0; i < names.length; i+=1) {
+		console.log('Student name is ' + names[i]);
+	}
+	
+Common task is to take an array and print it as a list somewhere. `Reusable function` could be: 
+
+	function printList(array) {
+		var listHtml = '<ol>';
+		for(var i = 0; i < array.length; i+=1) {
+			listHtml += '<li>' + array[i] + '</li>';
+		}
+		listHtml += '</ol>';
+		print(listHtml);
+	}
+	
+	// Then call the function
+	var blah = [12, 'tennis', 'monkey'];
+	printList(blah);
+
+##Other useful array methods
+
+There are over 24 array methods
+
+####Join
+
+Takes all the items in an array and returns a string separated by a supplied character. Great way to display all the items in an array in a single line. 
+
+	var daysInWeek = ['Monday', 'Tuesday', 'Wednesday']; 	console.log(daysInWeek); 
+	//["Monday", "Tuesday", "Wednesday"]
+	var daysString = daysInWeek.join(', ');
+	console.log(daysString);
+	// Monday, Tuesday, Wednesday
+	
+####Concat
+
+Concat one array to another
+
+var currentStudents = ['chris', 'joan'];
+var newStudents = ['terry', 'eve'];
+var allStudents = currentStudents.concat(newStudents);
+
+
+####indexOf
+
+indexOf lets you search an array for a particular element. If that element is present, then that item's position is returned. 
+
+	var fruits = ['apple', 'orange', 'berry'];
+	var orangePosition = fruits.indexOf('orange');
+
+`If item is not present, indexOf returns value of -1`. Very handy as you can check if an item is in an array or not. 
+
+E.g. programme to see if an item is in stock or not. 
+
+	var inStock = ['apples', 'pears', 'biscuits', 'tomatoes', 'rice', 'bread', 'milk'];
+
+	var search;
+
+	function print(message) {
+		document.write( '<p>' + message + '</p>' );
+	}
+
+	// Make this an infinite loop with while (true) - so that we keep on prompting the user - however, make sure there is an exit possibility, such as with break like we do here
+	while (true) {
+		search = prompt("Search for a product in our store. Type 'list' to show all our products, and 'quit' to exit");
+
+	// Just in case they enter it with a capital letter
+	search = search.toLowerCase(); 
+
+    if (search === 'quit') {
+    	break;
+    } else if (search === 'list') {
+    	print( inStock.join(', ') );
+    } else {
+    	if( inStock.indexOf( search ) > -1 ){
+        	print('We have ' + search + ' in store');
+        } else {
+        	print('Sorry, we do not have ' + search + ' in store');
+        }
+    }
+	}
+	
+#Two dimensional arrays
+
+You can store arrays within arrays
+
+A two dimensional array is a list containing other lists. So an array containing other arrays. 
+
+Visualise it as a spreadsheet - the overall spreadsheet being the first array name, then the rows being array items within (the columns being the values for each array item). 
+
+If you wanted to store grades for various students for example: 
+
+	var grades = [
+		[80, 98, 45, 32],
+		[23, 34, 68, 87],
+		[25, 34, 56, 44]
+	]
+
+grades[0]; // Return all grades for first student in grades array. So [80, 98, 45, 32]
+grades[0][3]; // Would return grade for first student in third test. So 32. 
+
+You can create two dimensional arrays using any types of values, strings, numbers, boolean values, etc. 
+
+	var playList = [
+		['Born to run', 'The Boss'],
+		['Imagine', 'John Lennon'],
+		['Buffalo Stance', 'Nenah Cherry']
+	];
+
+	function print(message) {
+		document.write(message);
+	}
+
+	function printList(songs) {
+		var listHtml = '<ol>';
+		for(var i = 0; i < songs.length; i+=1) {
+			listHtml += '<li>' + songs[i][0] + ' by ' + songs[i][1] + '</li>';
+		}
+		listHtml += '</ol>';
+		print(listHtml);
+	}
+
+	printList(playList);
+
+
+#Quiz programme using two dimensional arrays
+
+	// Quiz programme
+
+	// Start score tally
+	var score = 0;
+
+	// Create series of questions and evaluate answers
+		var quizInfo = [
+			['What is the capital of China?', 'beijing'],
+    		['What is the capital of England?', 'london'],
+    		['What is the capital of the USA?', 'washington'],
+    		['What is the capital of France?', 'paris']
+	];
+
+	function print(message) {
+		document.write(message);
+	}
+
+	// For each question, use a prompt to ask the question
+		for( var i = 0; i < quizInfo.length; i += 1 ) {
+			var answer = prompt( quizInfo[i][0] );
+    		// If the answer given is correct, add to score
+    		answer = answer.toLowerCase();
+    		if (answer == quizInfo[i][1]) {
+    			score += 1;
+    		}
+		}
+
+		// After loop complete, print to the screen how many the user got correct. And take away that number from the length array, to determine how many they got wrong.
+		var incorrect = quizInfo.length - score;
+		var announcement = 'You got ' + score + ' questions correct, and you got ' + incorrect + ' questions wrong.'
+		print(announcement);
+
+
+`Treehouse solution for this was pretty clean, worth looking at for future arrangements of code:`
+
+	// Declare all variables you plan to use at top of code block, to make it easy for other divs to see what's going on
+	
+	var questions = [
+		['How many states in the US?', 50],
+		['How many continents are there?', 7],
+		['How many legs does an insect have?', 6]
+	];
+	
+	var correctAnswers = 0;
+	var question;
+	var answer;
+	var response;
+	var html;
+	var correct = [];
+	var wrong = [];
+	
+	function print(message) {
+		// Assuming we have an element on the page with an ID of output
+		var outputDiv = document.getElementById('output');
+		outputDiv.innerHTML = message;
+	}
+	
+	function buildList(arr) {
+		var listHtml = '<ol>';
+		for( var i = 0; i < arr.length; i += 1 ) {
+			listHTML += '<li>' + arr[i] + '</li>';
+		}
+		listHtml += '</ol>';
+		return listHtml;
+	}
+	
+	for(var i = 0; i < questions.length; i += 1) {
+		question = questions[i][0];
+		answer = questions[i][0];
+		// Remember the returned value from prompt is always a string
+		response = parseInt(prompt(question));
+		if ( response === answer ) {
+			correctAnswers += 1;
+			correct.push(question);
+		} else {
+			wrong.push(question);
+		}
+	}
+	
+	html += '<h2>You got the following questions right</h2>';
+	html += buildList(correct);
+	html += '<h2>You got the following questions wrong</h2>';
+	html += buildList(wrong);
+	print(html);
+
+Note that `hardly any devs will ever use document.write method now, as there are way more efficient ways of manipulating the DOM`. 
+
+The DOM is the browser's model of the page - so how it sees and displays all the html tags of a document. Using javascript you can work with the DOM, talking to the browser and telling it to add, remove or change content on the page. 
+
+So:
+
+	function print(message) {
+		// getElementById() is a method of the document object.
+		// This code tells the javaScript interpreter to look at the current web page, and locate a tag with the ID of output. Then update its content.  
+		
+		var outputDiv = document.getElementById('output');
+		// This outputDiv variable isn't holding any old value (like a string, boolean or integer) - it's holding a very special thing, an OBJECT, which holds a reference to a particular spot on a webpage - i.e. a NODE, and it represents the tag in the page.
+		
+		// Like other objects in a web browser, this DOM object/Node has it's own methods and properties. innerHTML being one of its properties
+		
+		outputDiv.innerHTML = message; 
+		
+	}
+	
+	
+#OBJECTS - a key data structure
