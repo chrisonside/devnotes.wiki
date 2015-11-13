@@ -25,7 +25,7 @@ The MDN is a key resource for JavaScript developers when it comes to improving t
 
 MDN tells you all about methods and properties that objects have for instance. We'll use MDN to read up on strings. 
 
-Strings are objects - that have properties for example. E.g. you can check the value of it's length property. 
+Strings are objects - that have properties for example. E.g. you can check the value of its length property. 
 
 	var phrase = 'Hi';
 	phrase.length;
@@ -33,7 +33,7 @@ Strings are objects - that have properties for example. E.g. you can check the v
 	
 The MDN sometimes uses acurate but overly complex language to explain things: 
 
-	String.prototype.toLowerCase();
+	string.prototype.toLowerCase();
 	// E.g. this actually just means string.toLowerCase();
 	
 So we could use this string method in our code: 
@@ -441,7 +441,8 @@ When it comes to considering what condition I need to make my code run the right
 
 #####Important note - how javaScript interpreter runs code
 
-Take the code example above - the javaScript interpreter: 
+Take the code example above - the javaScript interpreter:
+ 
 * reads through the programme, memorising the function and checking for any syntax errors
 * Only then does it start to run the programme, starting by creating a variable named counter and storing the value 0 in it.
 * It then looks at the while loop, testing the condition. If the condition is satisfied, the interpreter enters the code block, first generating a new random number from 1-6, then writing that number to the page, then adding 1 to the counter variable. Then it goes back to the start of the while counter and checks it again... 
@@ -509,6 +510,7 @@ A key skill of any dev is being able to refactor and improve upon code you see, 
 Often, when you are refactoring code and making it more efficient, you'll use javascript functions. And you often find that those javascript functions are reusable in other scripts or projects - this modular way of thinking is very common in javaScript. 
 
 Here's an example of code that was refactored to make it way more efficient <http://codepen.io/chrisonside/pen/mePpMJ>
+
 
 #Arrays
 
@@ -852,3 +854,685 @@ So:
 	
 	
 #OBJECTS - a key data structure
+
+Huge subject - javaScript is often referred to as a Object Oriented / Object based programming language.
+
+`Almost everything in javascript = functions, arrays, strings, numbers, & booleans for example, are either an object, or can be treated as an object.`
+
+Simplest way to think of an object - something that has: 
+
+* properties
+* methods
+
+###Properties  
+Are like a variable that belongs to the object. 
+
+###Methods  
+Something the object can do, or that can be done to the object. 
+
+For example, the array object has properties like [1,2,3].length, and the array object also has lots of methods as above, like push, shift etc. 
+
+`One of the great things about objects (compared to arrays) is that you can use clear key names so that people know what the data values relate to`. 
+
+####You can also create your own objects
+
+It's a big part of more advanced javaScript to create your own objects. 
+
+####Focus for now though is one particular use of objects - to store and access data
+
+So far looked at two ways of storing data, variables and arrays. 
+
+But `javaScript objects let you store data in property/value (or key/value) pairs`. Think of a key/property name like a variable name, and a value like the value of that variable.
+
+`So think of an object as a single item that holds multiple variables`.
+
+####How to create an object
+
+Start by assigning an `object literal` to a variable. 
+
+	var student = { };
+	
+{ } - these represent an object. (don't get mixed up with the square brackets which represent an array).
+
+For the key value pairs, the key acts like a variable, so the normal rules apply for naming them (can't start with numbers, don't need quotes round them etc): 
+
+	var student = {
+		name: "Dave"
+	};
+
+The value part can be any of the data types we've covered, so a string, boolean, integer, even an array. You can even put another object as a property of an object.
+
+	var student = {
+		name: "Dave",
+		grades: [20,23,25,29]
+	};
+
+To make easy to read, put each new property value pair on a new line and indent them. And put a space after the colon. Pick a style and stick to it. 
+
+	var person = {
+		name: 'Sarah',
+		age: 35,
+		student: true,
+		skills: ['JavaScript', 'HTML', 'CSS']
+	};
+
+`So javaScript objects let you store multiple pieces of information in a single variable - so in this way they are similar to arrays. However, arrays use a number (an index) to access an array items, whereas objects use a key to access their properties`. 
+
+####Two ways to access object properties
+
+1). You can use the brackets method (less common):
+
+	person['name'];  
+	e.g. alert( person['name'] ); 
+
+2). However a more common and easier way is 'dot notation':
+
+	person.name  
+	e.g. alert( person.name );
+
+You `can also set/update a property's value this way`: 
+
+	person = {
+		name: 'Chris',
+		age: 35
+	}
+	
+	person.name = 'Bob';  
+	(you could also have done person['name'] = 'Bob')
+	
+You can `also create new properties on the fly` this way: 
+
+	person = {
+		name: 'Chris',
+		age: 35
+	}
+	
+	person.country = 'England';
+	// This line adds a country property to the object, but also assigns that property a value. 
+	
+
+One way to think of an object (like the person object - so an object used to store multiple properties and values) is like a kind of package for variables - think of properties as a collection of variables contained inside the object. 
+
+`This helps keep related data grouped together in one easily accessible unit - therefore simplifying the handling of data - you can pass an object (and all of it's properties) as a single argument to a function for example (particularly helpful if you want to return a lot of information from a function - remember the return keyword in javaScript only lets you return one thing, but by returning an object full of information, you can create a function that returns one thing, but that's full of lots of information)`. 
+
+JS Fiddle on `accessing and updating` properties: <http://jsfiddle.net/chrisonside/t385xcee/>
+
+####You can also access properties and methods of the values
+
+For example person.skills.length and person.skills[0] - `since the value of skills in this object is an object itself (an array), we can access properties of that object too`. 
+
+We can also access methods of values too, e.g. person.skills.join(', ')
+
+	var person = {
+		name: 'Sarah',
+		age: 35,
+		student: true,
+		skills: ['JavaScript', 'HTML', 'CSS']
+	};
+
+	function print(message) {
+		var div = document.getElementById('output');
+    	div.innerHTML = message;
+	}
+
+	var message = '<p>Hello, my name is ' + person.name + '.</p>';
+	message += '<p>I am ' + person.age + ' years old</p>';
+	person.name = 'Jordan';
+	message += '<p>But I wish my name was ' + person.name + '.</p>';
+	message += '<p>I have ' + person.skills.length + ' programming skills, and my favourite is ' + person.skills[0] + '.</p>';
+	message += '<p>My skills listed are' + person.skills.join(', ') + '.</p>';
+	print(message);
+	
+##'for in' - Looping through an object's properties
+
+Because array values have a numeric index, a for loop provides an easy way to access each item in the array. 
+
+`But for objects, you can access each property in an object using a special type of loop only available to objects - the for in loop, which loops through each property in an object.`
+
+	var person = {
+		name: 'Sarah',
+		age: 35,
+	};
+	
+	for ( var key in person ) {
+		console.log(key);
+	}
+	// So far we are only accessing the key names, so this would output name & age
+	
+* So the format is `for ( var key in object ) { }`
+* key is just a variable name, a bit like a placeholder in a function. So you can change this to anything you want. e.g. 
+	
+		for ( var propName in student ){
+			console.log(propName);
+		}
+
+* for, var and in are keywords though - they can't be changed. The var keyword is optional though (MDN includes it in their documentation).
+
+**`To actually access the values of the properties, you can only use bracket notation inside a for in loop, dot notation won't work` - if you tried in the following example to have person.propName, the javascript interpreter would literally look for a property called propName. So it has to be bracket notation. **
+
+	var person = {
+		name: 'Sarah',
+		age: 35,
+	};
+	
+	for ( var propName in person ) {
+		console.log( person[propName] );
+	}
+	
+If you wanted, you could console log the property names and their values: 
+
+	var person = {
+		name: 'chris',
+		age: 35
+	};
+	
+	for( prop in person ) {
+		console.log( prop, ': ', person[prop] );
+	}
+	// Note that a cool feature of javascript console is that it lets you print out multiple strings, just be adding commas followed by the next string you want to print.  
+	
+	
+##Mixing and matching arrays and objects
+
+It's very common to combine the two by creating an array of objects. 
+
+Objects are great as the descriptive key names make it easy for anyone viewing the object to know what the data is. So we could update our array from earlier to include objects inside the array: 
+
+	var quizInfo = [
+			['What is the capital of China?', 'beijing'],
+    		['What is the capital of England?', 'london'],
+    		['What is the capital of the USA?', 'washington'],
+    		['What is the capital of France?', 'paris']
+	];
+	
+Would become: 
+
+	var quizInfo = [
+		{
+			question: 'What is the capital of China?',
+			answer: 'beijing'
+		},
+		{
+			question: 'What is the capital of England?',
+			answer: 'london'
+		},
+		// and so on
+	];
+
+Now, whereas with the array when we were looping through the questions and wanted to access data, we'd have something along the lines of:
+
+	question = quizInfo[i][0];
+	answer = quizInfo[i][1];
+	
+Now (using the objects within an array approach), we can simplify this & and make the code more readable by getting rid of the second array notation, by adding a property name instead.
+
+	question = quizInfo[i].question;
+	answer = quizInfo[i].answer;
+	
+`So whilst multi dimensional arrays work fine, having objects within arrays just makes your code easier to read.`  
+
+Note that if your objects don't have many properties, it's fine to put them on one line, if it makes it more readable: 
+
+var quizInfo = [
+		{ question: 'What is the capital of China?', answer: 'beijing'},
+		{ question: 'What is the capital of England?', answer: 'london'},
+	];
+	
+##So recap
+	// array literal
+	var array = [];
+
+	// object literal
+	var object = {};
+
+#JavaScript Object Notation - JSON
+
+So JavaScript objects: 
+
+* provide a structured way to store data
+* give you one location to store a lot of information
+* let you organise that information as easy to access key value pairs
+
+**`Because objects provide such a great way to store and access data, they've become the model for one of the most popular data exchange formats on the web - JSON`.**
+
+JSON is commonly used in combination with AJAX, to exchange data between a server and a web browser.  
+
+E.g. using AJAX, a browser could: 
+
+* request a list of the latest photos uploaded on the Flickr website
+* the `information for those images is sent in JSON format, which can easily be converted to a javaScript object` and used to display those images on a webpage 
+
+Other examples:
+
+Web servers also exchange information with each other using the JSON format. For example you could build a programme in PHP, that sits on your web server an talks to Twitter - if you use  web server to request that Twitter sends you the latest tweets that feature your hash tag. The data Twitter sends your web server is in JSON format. 
+
+There are even databases that use JSON to send and receive data, to update and read from a database. MongoDB for instance. 
+
+Treehouse uses it to store data about users - <https://teamtreehouse.com/christopherreidy.json>
+
+Good plugin is JSON view for Chrome - lets you read JSON easily. 
+
+##Note - JSON is not the same as a JavaScript object
+
+JSON looks just like a JavaScript Object Literal - however, it isn't exactly the same...
+
+`JSON is really just a string` that is a series of characters - so letters, numbers, symbols, inside of quote marks. 
+
+Web servers are awesome at sending strings of text around the internet - after all, that's all HTML is (a string of tags and words).  
+
+So JSON is a string that's formatted just like a JavaScript Object Literal - but why? Because `once a web browser gets a hold of that string, it can easily convert it to a pure JavaScript object - and you can then use your own programming to work with that pure JavaScript object`.
+
+In order to `convert a JSON string into a JavaScript object`, the pure JavaScript approach to this is using the `JSON.parse(jsonString);` - there might be alternatives for different libraries and frameworks, but this is the pure javascript way. 
+
+#JS Fiddle for searching student records
+
+<http://jsfiddle.net/chrisonside/mm4nmbq9/2/>
+
+
+#jQuery
+
+Relates to the interactive layer
+
+So you have
+
+* mark-up - HTML
+* presentation - CSS
+* Behaviour and interactivity - JavaScript/jQuery
+
+Mid 2000s, several pieces of JavaScript software, know as javascript libraries, emerged - jQuery being one of them - to simplify the adding of interactivity for web dev.
+
+`jQuery is just like any other function - you call it using the dollar sign, then pass it parameters (selecting which element to target), then the selected elements get returned. You can then add any of the jQuery methods on them to add interactivity and behaviour.` *JQUERY DOES THIS BY MANIPULATING THE DOM*  
+
+####Unobtrusive javaScript
+
+Unobtrusive javaScript is all about putting user first and making website function regardless of the user's device, browser or connection. 
+
+<http://blog.teamtreehouse.com/unobtrusive-javascript-important>
+It is the separation of behaviour from markup or structure. Just like the CSS gurus of old taught us there should be a separation of layout from markup, there should be a separation of behaviour from markup. That’s HTML for the content and structure of the document, CSS for the layout and style, and Unobtrusive JavaScript for behaviour and interactivity. 
+
+It boils down to this: your site, and it’s content, should still be accessible when JavaScript is unavailable – the only way to guarantee this is by employing Unobtrusive JavaScript techniques.
+
+####jQuery
+
+* helps you obtain the goal of unobtrusive javaScript according to this video...
+* is a piece of software/a javascript library - so basically a collection of javascript code. jquery is javascript. 
+
+So you can use jquery like a function - jQuery() - shorthand is $()
+
+If you feed the jquery function with a string of the selector you want to add behaviour to - `what the jQuery function returns, is the jQuery representation of those matched elements`.  
+
+`Because it's a jQuery representation of those matched elements, you can call additional jQuery methods on them to add interactivity and behaviour.`
+
+Good to refer to the <api.jquery.com> documentation as you work. 
+
+jQuery employs principle of least surprise - so if you know one method called hide(), you can take a guess that there's another method called show()
+
+####Completion functions
+
+Quite like this phrase. Loads of methods have an optional completion function parameter. For example you could have $( '.book' ).show( 'slow'); or you could add a completion function:
+
+$( '.book' ).show( 'slow', function() {
+	// What goes here will happen after book selector has shown
+});
+
+####Method chaining
+
+jQuery helps you reduce repetition in your code with method chaining. 
+
+So adding methods after each other to affect the same selected elements. 
+
+Chaining works because most jQuery methods return the element selected - so the hide method for example will return the selected element. 
+
+	$( '.book' ).hide(); // Will return the selected book element.
+	
+And so as most of the jQuery methods return the selected element, you can then chain another method and it will get to work on that selected element. 
+
+jQuery chain able functions run from left to right. Subsequent chained methods won't run until the first chained method is complete (and has returned the selected element to work on)
+
+	$('.div').hide(2000).show(2000);
+	
+##The DOM
+
+When the browser reads the html file, it creates a tree like structure of nodes - the DOM tree / Document Object Model. 
+
+A node is a branching point that reveals more nodes. E.g. html (reveals head and body, body reveals container div, container div reveals h1, p, etc)
+
+The DOM can be interrogated in your code to find out more info about the page. 
+
+`But as well as interrogating the DOM, it can be manipulated`
+
+E.g. manipulated as in html elements being added or removed - you use javaScript for this. Historically browsers didn't agree as to how to manipulate the DOM, but frameworks like jQuery helped smooth over any inconsistencies. 
+
+Whilst most modern browsers now agree on the DOM implementation, the javaScript can often be lengthy - people use jQuery for ease of use and backwards compatibility. 
+
+##Working in inspect element
+
+cmd shift j
+
+The document object can be accessed in the console by using the document variable - every browser has this defined:
+
+	document
+	
+Everything in the html document hangs off this document object. E.g. this would bring back an array of all of the children in the head of the document (so all the script tags and meta tags in the head etc) 
+
+	document
+	document.head.children
+
+You can access an element in that array by passing in an index. E.g. this time on the body 
+
+	document.body.children[0];
+	
+This is a very brittle way to programme though, as you don't know that element will always be first in the DOM (you might make mark up changes).
+
+Main takeaway is that everything in the DOM can be accessed programatically.  
+
+####Traversing the DOM
+
+The process where you can move around the DOM from one element to another is called traversal.
+
+So we did it just now, going from the document to the document.head.children to the document.head.children[0]. 
+
+But modern browsers allow you to select elements in a less brittle way: 
+
+	document.getElementByClassName('targetDiv');
+	// You don't need a . before targetDiv, as you've already said you want to get a class name. 
+	
+You can of course run this command in the console, just as you can in your javascript.
+
+You can also use an index if you like: 
+
+	document.getElementByClassName('targetDiv')[0];
+
+If you're calling elements by ID or class name, there are various javascript methods to use but they vary slightly (especially across older browsers) - therefore jQuery is best as it's simple and works across all older browsers, simply calling elements by their CSS selectors, whether that be an ID or class.  
+
+`So you can manipulate the DOM using javascript, but it's easier to do using jQquery`.
+
+
+##Key components of the jQuery API
+
+`DOM Manipulation methods`:
+
+* Add/remove HTML elements
+* Update/read HTML element attributes (e.g. check if an element has a class or not)
+* Transform HTML elements (e.g. hide or show elements or cause some sort of transformation effects to happen. `Manipulation over time`)
+
+`Traversing the DOM methods`: 
+
+* Moving from parent element to its children
+* Moving from child element to its parent
+* Moving from sibling to sibling elements
+
+`Event methods`:
+
+* Keyboard and Mouse events
+
+##jQuery APU documentation
+
+Note that in the jQuery API documentation, some methods are duplicated in the various `documentation categories` - so addClass for instance appears in both the Attributes and CSS documentation categories. 
+
+`Dimensions` is a handy category as there are methods for getting and setting the CSS dimensions for the various properties (handy when doing custom animations).
+
+`Effects` is also a useful category. So this covers `manipulation over time`.
+
+`Events` - so when a user interacts with a thing. E.g. user clicks mouse, or presses key, or resizes window. 
+
+`There are also special events which are triggered by the browser itself when something happens`.
+
+`Offset` - this category is to help figure out the offset of a particular element, whether from the top or left, or from a parent or from the document element as a whole etc. Lots of methods available. You can both query and animate the offset in some circumstances.
+
+`Traversing` - all the methods you want to traverse the DOM and then also to manipulate the DOM while you are traversing. 
+
+`Selectors` - very useful, shows you lots of selectors, some of which you'd only use for behaviour (you'd be unlikely to use them in your CSS). You can also learn a bit about CSS by looking at this section. 
+
+When coding jquery, consider first what you're doing - `am I traversing the DOM or also manipulating it? Am I adding events? etc.`
+
+#Document ready - ready() method in jQuery
+When it comes to using jQuery, you want it ready once the DOM hierarchy has been fully constructed. So we use the ready() method for this.
+
+N.b. This is better than the load event, which is when the page (including images and so on) is loaded. But we want jQuery ready for action once the DOM tree has been constructed by the browser. 
+
+So we'd have something like: 
+	
+	function myCode() {
+		$('.warning').hide().show('slow');
+	}
+
+	$(document).ready(myCode); 
+	// The reason we don't call myCode with parentheses here, is that we don't want to call the function ourselves, rather we want jQuery to run the code when it's ready to. 
+	
+Would also work if you used a function expression: 
+
+	var myCode = function() {
+		$('.warning').hide().show('slow');
+	}
+
+	$(document).ready(myCode); 
+	
+Or you could use an anonymous function, very common in jQuery.
+
+	$(document).ready(function() {
+		$('.warning').hide().show('slow');
+	});
+	
+If you are calling jQuery at the very bottom of your mark-up (before closing body tag), you don't really need the ready() function, as you can assume the DOM tree has been constructed up to this point already. So if you want to dive straight in with your jQuery and start manipulating nodes above where you call jQuery, you can do this without requiring the ready() function. 
+
+And it's best practice to include jQuery at the foot of a page, to improve user experience. 
+
+It's common to use the CDN version too, as users will download it quicker from the servers around the world, also they might already have that version cached from that CDN already, if they've visited your webpage before and it's the same version. 
+
+####jQuery documentation notes
+
+So for the ready() method for example, it gives an example of: 
+
+	$( document ).ready( handler )
+
+If you scroll up the documentation, it provides info as to what that handler could be - in this case a function, which executes after the DOM is ready. 
+
+Handler − a function that executes each time the event is triggered.
+
+Note that a Click Handler is slightly different - it is also a function that executes each time something happens, but in this case, specifically after a click event - $('button').click(); - If you wanted, you could have another handler (e.g. an anonymous function) inside of that click handler. 
+
+#Four P's of problem solving
+
+####Preparation
+
+* get jQuery in the project. 
+* Set main aim and solution
+
+####Plan
+
+* Pseudo code for how to do it
+
+
+####Perform
+e.g. of the first three P's in action:
+
+	// Problem to solve: Prevent spoilerphobes from seeing spoilers
+	// Solution: Hide spoilers and reveal them through user interaction
+
+
+	// 1. Hide spoiler
+	$('.spoiler span').hide();
+
+	// 2. Add a button
+	$('.spoiler').append('<button>Reveal Spoiler</button>');
+
+	// 3. When button pressed
+	$('.spoiler button').click(function() {
+		// Show spoiler
+		$('.spoiler span').show();
+		// Get rid of button
+		// When using a handler (in this case the annoymous function) within a click handler function like this, you can use a special VARIABLE called this, which refers to THIS OBJECT that something is happening to.
+		$(this).remove();
+	});
+
+####Perfect 
+Say if you wanted more precision, and there were for instance different nodes with the class name spoiler, you could update the code. That way you would only be targeting the specific spoiler clicked on.
+
+	$('.spoiler span').hide();
+
+	$('.spoiler').append('<button>Reveal Spoiler</button>');
+
+	$('.spoiler button').click(function() {
+		$(this).parents('.spoiler').children('span').show();
+		$(this).remove();
+	});
+	
+###Note
+Remember, with chaining, a jQuery element is returned. 
+
+In the case of hide(), it returns all the selected elements that match that CSS selector. 
+
+But in the case of prev() and next(), it returns the sibling either previous or next to the element you are selecting. 
+
+So rather than this: 
+	
+	$(this).parents('.spoiler').children('span').show();
+
+I could have done it this way instead: 
+	
+	$(this).prev().show();
+
+Prev() would return the sibling to the selected element, then I could show that sibling. 
+
+I prefer my way though, as it allowed for other elements to be inserted into the DOM retrospectively. 
+
+#jQuery lightbox example
+
+	// Problem: Currently user clicking on image in gallery takes them through to dead-end image page
+	// Solution: Create a lightbox, where the background fades and the large image appears in overlay
+	
+	// Rather than having the overlay mark up in the DOM already (and then just showing that div when required), it's more user friendly and best practice to append that mark-up using javascript. 
+	// Reason being that you don't want to add any additional mark-up that's unnecessary. Therefore if people don't have jQuery or javascript turned on, you're not forcing them to download stuff they don't need.
+	// We can do this because jQuery allows you to create a DOM element that isn't part of the DOM yet, and still use it in your jQuery code.
+	
+	var $overlay = $('<div id="overlay"></div>');
+	// N.b. var overlay = '<div id="overlay"></div>' would have just been a string, but we want a jQuery object. 
+	
+	var $image = $("<img>");
+	var $caption = $("<p></p>");
+
+	//Add an image to overlay
+	$overlay.append($image);
+
+	//Add a caption to overlay
+	$overlay.append($caption);
+
+	//Add overlay
+	$("body").append($overlay);
+	// Note that we had display: none on the overlay in our CSS
+
+	//Capture the click event on a link to an image
+	$("#imageGallery a").click(function(event){
+	
+		event.preventDefault();
+		var imageLocation = $(this).attr("href");
+		// Update overlay with the image linked in the link
+		$image.attr("src", imageLocation);
+		
+		// Show the overlay.
+		$overlay.show();
+		
+		// Get child's title attribute and set caption
+		var captionText = $(this).children("img").attr("title");
+		$caption.text(captionText);
+	});
+
+	// When overlay is clicked
+	$overlay.click(function(){
+		//Hide the overlay
+		$overlay.hide();
+	});
+
+#Mobile friendly nav dropdown
+
+	//Problem: The nav looks gross in smaller browser widths and on small devices
+	//Solution: Hide the text links and swap them out with a more appropriate navigation
+
+	//Create a select and append to #menu
+	var $select = $("<select></select>");
+	$("#menu").append($select);
+
+	//Cycle over menu links
+	$("#menu a").each(function(){
+		var $anchor = $(this);
+		//Create an option
+		var $option = $("<option></option>");
+
+		//Deal with selected options depending on current page
+		if($anchor.parent().hasClass("selected")) {
+    		$option.prop("selected", true);
+    	}
+    
+    	//option's value is the href
+    	$option.val($anchor.attr("href"));
+    	//option's text is the text of link
+    	$option.text($anchor.text());
+    	//append option to select
+    	$select.append($option);
+    });
+    
+    //Bind change listener to the select
+    $select.change(function(){
+    //Go to select's location
+    window.location = $select.val();
+    // Note that the value of the select reflects the value of the option inside that is selected
+    });
+    
+    // We use media queries in the CSS to say when to show and hide the large nav and the mobile friendly dropdown.
+    
+#Form Validation
+
+	
+	// Problem: Hints are showing even when the form is valid
+	// Solution: Hide and show them at appropriate times
+
+	// Set variables to make code more readable
+	var $password = $('#password');
+	var $confirmPassword = $('#confirm_password');
+
+	// Hide hints to start with
+	$('form span').hide();
+
+	// Set up simple validation functions that return boolean values
+	function isPasswordValid() {
+		return $password.val().length > 8;
+	}
+
+	function arePasswordsMatching() {
+		return $password.val() === $confirmPassword.val();
+	}
+
+	function canSubmit() {
+		// Only activate the button if both the above returned values are true
+	return isPasswordValid() && arePasswordsMatching();
+	}
+
+	// Set up event handler functions
+	function passwordEvent() {
+		if(isPasswordValid()) {
+			$password.next().hide();
+		} else {
+			$password.next().show();
+		}
+	}
+
+	function confirmPasswordEvent() {
+		if(arePasswordsMatching()) {
+			$confirmPassword.next().hide();
+		} else {
+			$confirmPassword.next().show();
+		}
+	}
+
+	function enableSubmitEvent() {
+		$('#submit').prop('disabled', !canSubmit());
+		// Nice technique here - so rather than say 'disabled', true/false, you are working out if the canSubmit() function returns true or false and then setting the opposite for the disabled property.
+	}
+
+	// Set up listeners and call appropriate event functions
+	$password.focus(passwordEvent).keyup(passwordEvent).keyup(confirmPasswordEvent).keyup(enableSubmitEvent);
+	$confirmPassword.focus(confirmPasswordEvent).keyup(confirmPasswordEvent).keyup(enableSubmitEvent);
+	
+	// Initialise the submit button being disabled
+	enableSubmitEvent();
