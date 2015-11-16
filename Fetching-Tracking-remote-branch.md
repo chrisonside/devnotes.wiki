@@ -11,6 +11,6 @@ This didn't work in one case, so instead I set up a local branch that tracked a 
 
 `git checkout --track -b origin/remote_branch_name`
 
-`git pull origin remote_branch_name` - need this, otherwise I'll just be tracking the branch without pulling any files through from github.
+`git pull origin origin/remote_branch_name` - need this, otherwise I'll just be tracking the branch without pulling any files through from github.
 
 Then when I'd finished making changes, `git push origin remote_branch_name`
