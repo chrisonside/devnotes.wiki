@@ -13,4 +13,4 @@ This didn't work in one case, so instead I set up a local branch that tracked a 
 
 `git pull origin origin/remote_branch_name` - need this, otherwise I'll just be tracking the branch without pulling any files through from github.
 
-Then when I'd finished making changes, `git push origin remote_branch_name`
+Then when I'd finished making changes, I did `git push origin origin/remote_branch_name` - then I pull requested my changes into the remote branch I'd been tracking. 
