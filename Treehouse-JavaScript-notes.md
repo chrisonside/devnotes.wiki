@@ -304,7 +304,7 @@ Cool thing about functions is that you can repeat that code over and over again.
 
 // Notice that with function expressions, there is no name after the function keyword - it's an annoymous function, with the name coming from the variable. 
 
-You can call a function expression in exactly the same way as a function declaration. alertRandom(); 
+`You can call a function expression in exactly the same way as a function declaration. alertRandom(); `
 
 Function declarations vs function expressions <https://javascriptweblog.wordpress.com/2010/07/06/function-declarations-vs-function-expressions/>
 
@@ -320,18 +320,18 @@ The javaScript interpretor (of the browser) jumps around your javaScript when yo
 	alertRandom();
 	// JavaScript interpretor will jump up the page to now execute the function (and when it gets there, it has to jump off to execute some built in javaScript functions too!)
 	
-Functions are used all the time in javaScript programmes, and it's very common to have one function call another function, which calls another function, and so on. In this case, `as each funtion completes, it returns to the function that called it.` That is why lots of devs like to organise their functions at the top of their scripts - grouping them together makes the code easy to organise and read. 
+Functions are used all the time in javaScript programmes, and it's very common to have one function call another function, which calls another function, and so on. In this case, `as each funtion completes, it returns to the function that called it.` `That is why lots of devs like to organise their functions at the top of their scripts - grouping them together makes the code easy to organise and read.` 
 
 ##Getting information from a function
 It's very very common to `return a value from a function' as opposed to just doing something in a function (like printing a random number). If you return a value from a number, there are all sorts of options open to you as to what to do with that value (the flexibility is great).
 
 So you use the `return` keyword.
 
-`When the browser's JavaScript interpretor comes across the return keyword, it leaves the function, and provides the value following the keyword!`
+`When the browser's JavaScript interpretor comes across the return keyword, it leaves the function, and provides the value following the keyword`
 
 	var getRandomNumber = function() {
 		 var randomNumber = Math.floor( Math.random() * 6 ) + 1;
-		 alert(randomNumber); 
+		 return randomNumber; 
 	};
 	
 	var dieRoll = getRandomNumber();
@@ -370,13 +370,13 @@ N.b. a neat trick you can do with the console - once the browser loads javascrip
 
 ##Scope
 
-JavaScript provides separate scopes for each function, so each function acts like it's own individual universe. This is helpful as it stops variables clashing! (e.g. if you had two variables called width in different functions, they wouldn't clash).
+JavaScript provides separate scopes for each function, so `each function acts like it's own individual universe`. This is helpful as it stops variables clashing! (e.g. if you had two variables called width in different functions, they wouldn't clash).
 
-On the other hand, any variables you create in a script that aren't contained in a function, are considered to have 'global scope' and be part of the bigger global universe. 
+On the other hand, `any variables you create in a script that aren't contained in a function, are considered to have 'global scope' and be part of the bigger global universe`. 
 
 * All functions can access the global scope, in that all functions can change the value of a variable from the global scope.
-* **But it's generally a bad idea to access global variables in your functions**. It makes tracking down errors harder, and makes your functions dependent on global variables in other parts of a script.
-* Similarly, it means you can't really reuse your functions in other scripts, as they aren't independent and easily reusable, as they depend on global variables from elsewhere in a particular script. 
+* `**But it's generally a bad idea to access global variables in your functions**. It makes tracking down errors harder, and makes your functions dependent on global variables in other parts of a script`.
+* Similarly, `it means you can't really reuse your functions in other scripts, as they aren't independent and easily reusable`, as they depend on global variables from elsewhere in a particular script. 
 
 It's vital to remember: 
 
@@ -437,7 +437,7 @@ Objects - `another way of storing information, by assigning different properties
 
 The beauty of using a loop, is that it's very flexible - if I wanted 100 random numbers, I could just change the while to be counter < 100. 
 
-When it comes to considering what condition I need to make my code run the right amount of times, I found it's easier to input very small numbers into your code (like 1 or 2) and see what the outcomes and conditions should be. Then you can work up from here (say if you wanted your code to repeat 27 times, you could just apply the same principles that you'd worked out would work for 1 or 2).
+`When it comes to considering what condition I need to make my code run the right amount of times, I found it's easier to input very small numbers into your code (like 1 or 2) and see what the outcomes and conditions should be. Then you can work up from here` (say if you wanted your code to repeat 27 times, you could just apply the same principles that you'd worked out would work for 1 or 2).
 
 #####Important note - how javaScript interpreter runs code
 
@@ -464,7 +464,7 @@ Then it the condition is true, it runs again and again until the condition is no
 If you wanted to prompt a user for information and make sure the user gives it to you. For example if you wanted to pop open a prompt box saying please give me your email address to the user, and then if they didn't give it to you, as your condition wasn't met, pop open the prompt box again until the correct answer is supplied. 
 
 ##Notes on flags
-It's very common for programmers to use variables which hold true or false values - these are known as flags (used to determine the state of a particular condition) - I use these myself when it comes to sliders, setting the isSliderInUse variable to have a value of true when an arrow is pressed, and only setting it back to false after the movement is completed, thereby preventing people double tapping an arrow and breaking the slider code. 
+`It's very common for programmers to use variables which hold true or false values - these are known as flags (used to determine the state of a particular condition)` - I use these myself when it comes to sliders, setting the isSliderInUse variable to have a value of true when an arrow is pressed, and only setting it back to false after the movement is completed, thereby preventing people double tapping an arrow and breaking the slider code. 
 
 #For loops
 
@@ -844,7 +844,7 @@ So:
 		// This code tells the javaScript interpreter to look at the current web page, and locate a tag with the ID of output. Then update its content.  
 		
 		var outputDiv = document.getElementById('output');
-		// This outputDiv variable isn't holding any old value (like a string, boolean or integer) - it's holding a very special thing, an OBJECT, which holds a reference to a particular spot on a webpage - i.e. a NODE, and it represents the tag in the page.
+		// This outputDiv variable isn't holding any old value (like a string, boolean or integer) - it's holding a very special thing, an object which holds a reference to a particular spot on a webpage - i.e. *******a NODE*******, and it represents the tag in the page.
 		
 		// Like other objects in a web browser, this DOM object/Node has it's own methods and properties. innerHTML being one of its properties
 		
@@ -1036,7 +1036,7 @@ If you wanted, you could console log the property names and their values:
 
 It's very common to combine the two by creating an array of objects. 
 
-Objects are great as the descriptive key names make it easy for anyone viewing the object to know what the data is. So we could update our array from earlier to include objects inside the array: 
+`Objects are great as the descriptive key names make it easy for anyone viewing the object to know what the data is`. So we could update our array from earlier to include objects inside the array: 
 
 	var quizInfo = [
 			['What is the capital of China?', 'beijing'],
@@ -1150,7 +1150,7 @@ Unobtrusive javaScript is all about putting user first and making website functi
 <http://blog.teamtreehouse.com/unobtrusive-javascript-important>
 It is the separation of behaviour from markup or structure. Just like the CSS gurus of old taught us there should be a separation of layout from markup, there should be a separation of behaviour from markup. That’s HTML for the content and structure of the document, CSS for the layout and style, and Unobtrusive JavaScript for behaviour and interactivity. 
 
-It boils down to this: your site, and it’s content, should still be accessible when JavaScript is unavailable – the only way to guarantee this is by employing Unobtrusive JavaScript techniques.
+`It boils down to this: your site, and it’s content, should still be accessible when JavaScript is unavailable – the only way to guarantee this is by employing Unobtrusive JavaScript techniques.`
 
 ####jQuery
 
@@ -1203,7 +1203,7 @@ The DOM can be interrogated in your code to find out more info about the page.
 
 E.g. manipulated as in html elements being added or removed - you use javaScript for this. Historically browsers didn't agree as to how to manipulate the DOM, but frameworks like jQuery helped smooth over any inconsistencies. 
 
-Whilst most modern browsers now agree on the DOM implementation, the javaScript can often be lengthy - people use jQuery for ease of use and backwards compatibility. 
+`Whilst most modern browsers now agree on the DOM implementation, the javaScript can often be lengthy - people use jQuery for ease of use and backwards compatibility`. 
 
 ##Working in inspect element
 
@@ -1299,6 +1299,8 @@ So we'd have something like:
 
 	$(document).ready(myCode); 
 	// The reason we don't call myCode with parentheses here, is that we don't want to call the function ourselves, rather we want jQuery to run the code when it's ready to. 
+	
+That's a key point I think, as to why you sometimes call functions with () and sometimes not - it makes sense that if you include the () you'd call the function right away, whereas not having parentheses gives more control, and means the function is only called when our programme wants it to be called. 
 	
 Would also work if you used a function expression: 
 
@@ -1536,3 +1538,191 @@ I prefer my way though, as it allowed for other elements to be inserted into the
 	
 	// Initialise the submit button being disabled
 	enableSubmitEvent();
+	
+
+#Drawing application, where you can create new colors
+
+// Cache the initial color (one of our color list items will already have the selected class in the mark up)
+var color = $('.selected').css('background-color');
+// Then grab the canvas element, and grab a drawing context using the javaScript getContext method
+var $canvas = $('canvas');
+var context = $canvas[0].getContext('2d');
+// Set a global variable of lastEvent so that we can use this at various points in our script
+var lastEvent;
+// Set a flag
+var mouseDown = false;
+
+// When clicking on control list items (the three dots)
+// N.b. delegating the click, as we want it to apply to dynamically added (to the DOM) elements. 
+	
+	$(".controls").on("click", "li", function(){
+		//Deselect sibling elements
+		$(this).siblings().removeClass("selected");
+		//Select clicked element
+		$(this).addClass("selected");
+		//cache current color
+		color = $(this).css("background-color");
+	});
+  
+	//When "New Color" is pressed
+	$("#revealColorSelect").click(function(){
+		//Show color select or hide the color select
+		changeColor();
+		$("#colorSelect").toggle();
+	});
+
+	//update the new color span
+	function changeColor() {
+		var r = $("#red").val();
+		var g = $("#green").val();
+		var b = $("#blue").val();
+		$("#newColor").css("background-color", "rgb(" + r + "," + g +", " + b + ")");
+	}
+	
+	//When color sliders change
+	$("input[type=range]").change(changeColor);
+
+	//When "Add Color" is pressed
+	$("#addNewColor").click(function(){
+		//Append the color to the controls ul
+		var $newColor = $("<li></li>");
+		$newColor.css("background-color", $("#newColor").css("background-color"));
+		$(".controls ul").append($newColor);
+		//Select the new color
+		$newColor.click();
+	});
+
+	//On mouse events on the canvas
+	$canvas.mousedown(function(e){
+		lastEvent = e;
+		mouseDown = true;
+	}).mousemove(function(e){
+		//Draw lines
+		if(mouseDown) {
+    		context.beginPath();
+    		context.moveTo(lastEvent.offsetX, lastEvent.offsetY);
+    		context.lineTo(e.offsetX, e.offsetY);
+    		context.strokeStyle = color;
+    		context.stroke();
+    		lastEvent = e;
+    	}
+    }).mouseup(function(){
+    	mouseDown = false;
+    }).mouseleave(function(){
+    	$canvas.mouseup();
+    });
+
+
+#JQuery plugins
+
+Millions out there - some do specific things (e.g. a slider), whilst other plugins are a whole suit of tools which solve a whole range of web application problems (e.g. <https://jqueryui.com/>). 
+
+key things to consider are: 
+
+* Find one that does what you need
+* Don't include too many - each will weigh down your code
+* Find one with good documentation
+* That is actively maintained & developed - you can often see plugin activity in github
+* That is responsive friendly
+* That plays nice with mobiles
+
+##Plugin patterns
+
+Most plugins follow the same pattern, which makes it easy to incorporate them into your site.
+
+* A JavaScript file (every plugin will have this)
+* A CSS file (most will have a CSS file)
+* Images (e.g. icons for buttons - lots of plugins have a few images too)
+
+<http://git.blivesta.com/animsition/>
+<https://github.com/blivesta/animsition> - github, online site for sharing projects and managing code using the file version control system known as git.  
+
+In this project, the author keeps the javaScript files & CSS files that do the magic, in the src folder. However, he puts the files that he is distributing, in the `dist` folder, i.e. the distribution folder, just like in our ad repo. 
+
+**Note that each plugin author arranges their files in github in different ways, so the above is not always the case at all**
+
+####Downloading the plugin files
+
+* If we `download zip` - we can examine the complete project in our finder. 
+* Treehouse guy recommends then changing the dist folder name to the name of the plugin, and making it a flat file - so taking the CSS and JavaScript files out of their folders and putting them into the now renamed dist folder (e.g. now called animsition). 
+* Then, he drags this folder into his project, into the js folder. 
+* Note that he doesn't try and integrate the js or CSS for animsition into his project's existing JS and CSS files - it's best practice to keep all of the files for a plugin together in a single folder - so keep both the CSS and JS files for Animsition, in the Animsition folder, which now sits in your project's js folder. 
+* He keeps the full fat js files to begin with, so he can understand how the plugins work. Then when it comes to production, he deletes them and only includes the minimised versions. 
+
+####jQuery plugin pattern
+
+######1.Attach files
+
+* Remember to include jquery in your project too (at bottom of page is best practice) or nothing will work! (e.g. use a CDN). 
+* You need to call jQuery prior to your plugin script tags reference
+* You'll also need to reference the CSS file (for the plugin) in your project (e.g. in the head section) - you should include this reference before the reference to your main CSS file, as that way you can override the plugin's default styling with your own styling - also, if the author ever does important CSS updates, you can include their updated CSS file, and not worry about overwriting any CSS changes you've made. 
+
+######2.Structure your HTML
+
+######3.Add our programming
+
+* Add your own JAvaScript to actually get the plugin to work (either within script tags, or more likely, via an external js file.)
+* Select an element on the page using jquery (read the plugin documentation to see what element we should target)
+* Call the plugin function - the easiest part, it's usually something like `$('.target-div').animsition();` - it can often be as simple as adding one line.
+
+######4.(Optional) - customise plugins
+Good plugins are powerful, in that they allow you to customise the plugin. 
+
+Most plugins let you set/change settings, by `passing a javascript object literal when you call the plugin`. This is simply a set of name value pairs. In the case of a plugin, the `options object` is made up of option names and accompanying settings (that you want to provide for each option) - the authors will have built their plugin to examine the options object, examine the values provided, and configure the plugin accordingly.
+
+Always start with the documentation for guidance on the options object - most plugins will let you pass a javascript object literal (and will advise on the options and settings).
+
+	`$('.target-div').animsition({
+		inClass: 'fade-in-right-lg',
+		outClass: 'fade-out-right-lg',
+		linkElement: 'header a',
+		inDuration: 1000,
+		outDuration: 500
+	});
+	// in this example, we read the documentation for what the loading effect (inClass they call it) and outgoing animations are, when we want the fading out to the right effect. And also, rather than go through our html markup and attach classes to every link element in our header, we saw that we could configure the link element in our javascript object literal which we pass the plugin. 
+	
+####Sticky js
+
+In the case of <http://stickyjs.com/>, when you choose to fork from github, and then look through the files in github, you see that the only file necessary to download is their sticky js file. There is no CSS file or any images to download. 
+
+Similar to the Animsition plugin, you call the plugin from your main.js file (or whatever you've called your external javascript file): 
+
+	$('.header').sticky();
+
+If you look under the hood in inspect element, you can see that a class gets appended to your element (think it was 'is-sticky') - so you can then add your own CSS which targets the element when it has the class is-sticky. e.g. you might want to change the color of the header and it's links when it becomes sticky. 
+
+`Plugin programmers often add their own custom events` to jquery's event model, and you can then add your own progamming on the back of this custom event being triggered. `Sticky JS has a custom event` called `sticky-start` for instance: 
+
+	$('.header').on('sticky-start', function(){
+		$('description').html('We build <strong>amazing</strong> apps');
+	});
+	
+	$('.header').on('sticky-end', function(){
+		$('description').html('We build apps');
+	});
+	
+####Slick js
+
+Pretty cool slider, with great documentation. Swipe friendly (or can disable swipe). 
+
+One thing to note here, `if you are only using a plugin on one particular page, it's fine to just call the plugin from a script tag at the bottom of that particular page (after including jquery and the plugin scripts)`, as this stops every page from having to reference the plugin in the main.js file.
+
+With slick js, we included two CSS files from the plugin in the end - this is sometimes the case that there are multiple CSS files - the first slick CSS file handled layout and all the essentials, whereas the second referred to user interface elements, and is totally optional, as Slick js recognise that lots of designers might want to use their own UI elements, and they didn't want to clutter up the main slick CSS file unnecessarily. 
+
+**Most jquery plugins provide 2 ways to change the appearance of whatever the plugin does.**	 
+	
+	* display settings, which you can change as part of the configuration object
+	Other times, the plugins look and feel is dictated by the CSS file
+	
+Not all plugin documentation (Slick for example) says how CSS changes will affect layout, so you have to experiment sometimes - change one CSS property at a time in this case, so you can work out what does what (use inspect element to make it easier). E.g. Slick added it's navigation dots via generated content (`:before` in this case). Add your additions to your main.css file (rather than amending the slick CSS file) - as mentioned above, if the plugin creator updates their plugin, you want to just be able to drop the latest files into your project, rather than dropping them in and worrying about losing your CSS updates or having to weave your CSS changes into that updated slick file. 
+
+
+##Sometimes, plugins don't work well together
+
+e.g. Sticky js was being affected by Slick.js
+
+Looking in inspect element, we see that `sticky js uses position fixed`, which `takes an element out of the flow of the page` - so it looks like out Slick.js carousel is simply lying on top of the fixed (sticky) element. 
+
+It was simply a case of adding a z-index to the sticky header in this case. 
+
+Usually every plugin issue can be solved using inspect element, knowledge of HTML, CSS and JavaScript. 
