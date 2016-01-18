@@ -48,3 +48,4 @@ Then it was a case of updating the cakePHP database config file to point to my S
 
 The final condition to satisfy cakePHP was to install the cake debug plugin. I followed these guidelines <http://stackoverflow.com/questions/15124398/how-to-install-debugkit-on-cakephp> - but then ultimately had to drag the newly pulled in (via composer) plugin from the plugin folder to the app/plugin folder in my cake project. 
 	
+* SASS has a Ruby dependency, but luckily Ruby comes pre-installed on Macs. Ruby uses Gems to manage its various packages of code, such as Sass. Just follow this to get it installed <http://sass-lang.com/install> 
