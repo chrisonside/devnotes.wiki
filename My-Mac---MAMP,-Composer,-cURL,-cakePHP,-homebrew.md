@@ -2,11 +2,11 @@
 
 I've installed: 
 
-* HomeBrew
-* cURL (via the cURL website, and then looking at <https://www.youtube.com/watch?v=M0HDsZFQyGo>)
-* MAMP
-* Stupidly, I also downloaded SQL Server, although this had already been done by MAMP. If I start my SQL server manually in the command line, this crashes my local host as it clashes with MAMPs version! 
-* Composer - to get Composer working, I had to create a php.ini file (where I configure my php settings) in /etc. This involved copying the existing php.ini.default file, and then adding a line into the my newly created php.ini file
+* `HomeBrew`
+* `cURL` (via the cURL website, and then looking at <https://www.youtube.com/watch?v=M0HDsZFQyGo>)
+* `MAMP`
+* Stupidly, I also downloaded `SQL Server`, although this had already been done by MAMP. If I start my SQL server manually in the command line, this crashes my local host as it clashes with MAMPs version! 
+* `Composer` - to get Composer working, I had to create a php.ini file (where I configure my php settings) in /etc. This involved copying the existing php.ini.default file, and then adding a line into the my newly created php.ini file
 
 	sudo cp /private/etc/php.ini.default /private/etc/php.ini
 	
@@ -23,7 +23,7 @@ I've installed:
 	Then I ran the following to get a list of the available commands and descriptions: 
 	composer
 	
-* Cake PHP - for my cakePHP set up, I needed to add a database to my SQL Server, and then update the cakePHP database config file, to insert the database name. 
+* `Cake PHP` - for my cakePHP set up, I needed to add a database to my SQL Server, and then update the cakePHP database config file, to insert the database name. 
 
 In order to use the mySQL command line using MAMP, it was
 
@@ -40,7 +40,7 @@ Then it was a case of updating the cakePHP database config file to point to my S
 	User 	root
 	Password 	root
 	
-* PHP - PHP is pre-installed on Macs, however, to get cakePHP working, I needed to use the (more up to date) PHP version on MAMP, rather then the default PHP that shipped with OSX Lion. This involved updating my bash profile as follows, to use the MAMP version of PHP <http://stackoverflow.com/questions/4145667/how-to-override-the-path-of-php-to-use-the-mamp-path>
+* `PHP` - PHP is pre-installed on Macs, however, to get cakePHP working, I needed to use the (more up to date) PHP version on MAMP, rather then the default PHP that shipped with OSX Lion. This involved updating my bash profile as follows, to use the MAMP version of PHP <http://stackoverflow.com/questions/4145667/how-to-override-the-path-of-php-to-use-the-mamp-path>
 
 		PHP_VERSION=`ls /Applications/MAMP/bin/php/ | sort -n | tail -1`
 		export PATH=/Applications/MAMP/bin/php/${PHP_VERSION}/bin:$PATH
@@ -48,4 +48,4 @@ Then it was a case of updating the cakePHP database config file to point to my S
 
 The final condition to satisfy cakePHP was to install the cake debug plugin. I followed these guidelines <http://stackoverflow.com/questions/15124398/how-to-install-debugkit-on-cakephp> - but then ultimately had to drag the newly pulled in (via composer) plugin from the plugin folder to the app/plugin folder in my cake project. 
 	
-* SASS has a Ruby dependency, but luckily Ruby comes pre-installed on Macs. Ruby uses Gems to manage its various packages of code, such as Sass. Just follow this to get it installed <http://sass-lang.com/install> 
+* `SASS` has a `Ruby` dependency, but luckily Ruby comes pre-installed on Macs. Ruby uses Gems to manage its various packages of code, such as Sass. Just follow this to get it installed <http://sass-lang.com/install> 
