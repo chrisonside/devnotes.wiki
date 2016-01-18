@@ -48,7 +48,7 @@ Then in the .bashrc file you include everything that you want to run and execute
 
 
 
-
+#Need to edit this, as this section is the older notes
 `vim ~/.bash_profile`
 
 This will use the text editor vim to go into your bash profile (the profile used when you connect into a dev box). If the file doesn't exist, vim creates it for you, though it'll be empty in that case and you'll have to fill it out. 
