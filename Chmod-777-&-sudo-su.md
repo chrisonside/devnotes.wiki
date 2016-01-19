@@ -33,12 +33,4 @@ What about the 3 digits ‘777’? Well, the first digit is assigned to the Owne
 
 777 – Everyone can read write and execute. In a web server, it is not advisable to set ‘777’ permission for your files and folders as it allows anyone to add malicious code to your server. However, in some cases, you will need to set the 777 permissions before you can upload any file to the server (For example, uploading images in WordPress)
 
-####Example when working on the Newsletter Manager tool
-
-	To get the project running you will need to take the following steps:
-
-	Get the projects vendors, run 'composer install' from the root of the project. Note that you will need to be on a box that has composer in it's path.
-	Chmod the cache and logs directories, use your account (no need to sudo) and simply chmod them to 777.
-	To clear the cache after accessing the project via the web you will need to sudo su to apache.
-
-Detailed notes stored elsewhere.
+####See more detailed notes stored securely for examples
