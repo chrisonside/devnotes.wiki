@@ -47,7 +47,7 @@ Then in the .bashrc file you include everything that you want to run and execute
 * environment settings
 * any configurations you want - whilst you could have all these in the .bashrc file, he split them into the three files created above (`touch ~/.bash/{aliases,config,env}`)
 
-#Once you make changes...
+####Once you make changes...
 
 If you **make any changes** in the bash profile - e.g. an alias change, you then need to reload the file: 
 `source ~/.bash_profile`
