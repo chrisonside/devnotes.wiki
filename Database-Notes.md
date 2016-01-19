@@ -218,6 +218,23 @@ Now we've set up the config file, we can build the Article PHP class - this is t
 
 Once we've built this class, it's really easy for our other CMS scripts to create, update, retrieve and delete articles.
 
+######Example database code (this is a separate piece of work from the stuff above)
+USE tearound;
+
+DROP TABLE IF EXISTS drinks;
+CREATE TABLE drinks
+(
+	id		int unsigned NOT NULL auto_increment,	#Unique ID for the record
+	person	varchar(255) NOT NULL, 					#Person ordering drink
+	drink	varchar(255) NOT NULL,					#Drink requested
+	sugar	int, 									#Sugars requested
+	milk	bool NOT NULL DEFAULT '0', 				#Milk requested
+
+	PRIMARY KEY		(id)
+);
+
+
+
 
 
 
