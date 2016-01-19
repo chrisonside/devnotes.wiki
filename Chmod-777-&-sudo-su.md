@@ -37,68 +37,8 @@ What about the 3 digits ‘777’? Well, the first digit is assigned to the Owne
 
 	To get the project running you will need to take the following steps:
 
-	Get the projects vendors, run 'composer install' from the root of the project. Note that you will need to be on a box that has composer in it's path (such as Southbank 03 and 04).
+	Get the projects vendors, run 'composer install' from the root of the project. Note that you will need to be on a box that has composer in it's path.
 	Chmod the cache and logs directories, use your account (no need to sudo) and simply chmod them to 777.
 	To clear the cache after accessing the project via the web you will need to sudo su to apache.
 
-
-So I ssh'd into creidy@southbank-dev-p02-web-01 (this had composer in its path), and then cd into the creidy/ipc-sites-newsletter-manager/app folder, then ran `ll`. Then `chmod 777 -Rf cache` followed by `chmod 777 -Rf logs` on the next line. Then when I ran 'll' again, it displayed a bunch of files and confirmation that creidy had users permissions. 
-
-Then when I was working on my project, I needed to sudo su to apache. 
-1. The first step is find which username apache has on your box
-2. Then sudo su apache
-3. Then delete the contents of the cache folder
-4. Then exit to return to your own user
-
-Notes on 1.
-valtercunha
-the easiest way is probably to do a ll on /var/www  
-the owner of the folders there is probably apache
-or root
-
-
-valtercunha
-
-[4:56 PM]
-vcunha@bfb1-065|inspiremm-dev-web-01:/nfs/personaldev/vcunha/ipc-sites-nme $ ll /var/www/
-total 120
-drwxr-xr-x  2 root   root   4096 Jul  7  2014 00_default
-lrwxrwxrwx  1 root   root     10 May 27  2011 admin -> /nfs/admin
-drwxr-xr-x  6 root   root   4096 Jul 27  2011 blogs.whatsontv.co.uk
-drwxr-xr-x  4 root   root   4096 Jun 12  2014 comments.nme.com
-drwxr-xr-x  3 root   root   4096 Jun 11  2014 comments.nme.com--apacheconf
-drwxr-xr-x  5 root   root   4096 Apr 20  2012 facebook.nmevideo.com
-drwxr-xr-x  3 root   root   4096 Apr 18  2012 facebook.nmevideo.com--apacheconf
-drwxr-xr-x  6 root   root   4096 Mar 20  2012 fggcma.ipcmediasecure.com
-drwxr-xr-x  3 root   root   4096 May 12  2014 fggcma.ipcmediasecure.com--apacheconf
-drwxr-xr-x  2 root   root   4096 Mar 20  2012 fggma.ipcmediasecure.com
-drwxr-xr-x  6 root   root   4096 May  1  2014 ignite-cma2
-drwxr-xr-x  6 root   root   4096 Nov 20 10:12 ignite-cma3
-drwxr-xr-x 26 root   root   4096 Apr  3  2014 ignite-global
-drwxr-xr-x  9 root   root   4096 Nov 18  2013 ignite-lib
-drwxr-xr-x  8 apache apache 4096 Aug 13 08:52 ipc-includes
-drwxr-xr-x  3 apache apache 4096 Dec  5  2013 ipc-sites-apache-assets
-drwxr-xr-x  3 root   root   4096 Apr  2  2014 ipc-sites-apache-snippets
-drwxr-xr-x  3 root   root   4096 Feb 17  2014 liveblog.nme.com
-drwxr-xr-x  3 root   root   4096 Apr 28  2014 liveblog.nme.com--apacheconf
-drwxr-xr-x  6 root   root   4096 May  1  2014 mbcma.ipcmediasecure.com
-drwxr-xr-x  3 root   root   4096 May  1  2014 mbcma.ipcmediasecure.com--apacheconf
-drwxr-xr-x  3 root   root   4096 Mar 28  2014 prm
-lrwxrwxrwx  1 root   root     13 May 27  2011 rewrites -> /nfs/rewrites
-lrwxrwxrwx  1 root   root     20 Nov 27  2012 symfony -> /opt/ipc/lib/symfony
-drwxr-xr-x  8 root   root   4096 Jul  8  2014 www.nme.com
-drwxr-xr-x  3 root   root   4096 Aug  6 12:42 www.nme.com--apacheconf
-drwxr-xr-x  6 root   root   4096 Mar 21  2012 www.nmevideo.com
-drwxr-xr-x  7 root   root   4096 May  1  2014 www.nuts.co.uk
-drwxr-xr-x  3 root   root   4096 Nov 25  2013 www.nuts.co.uk--apacheconf
-drwxr-xr-x  6 root   root   4096 Mar 26  2013 www.uncut.co.uk
-drwxr-xr-x  3 root   root   4096 May  1  2014 www.uncut.co.uk--apacheconf
-drwxr-xr-x  5 root   root   4096 May 15  2014 www.whatsontv.co.uk
-drwxr-xr-x  3 root   root   4096 Apr 28  2014 www.whatsontv.co.uk--apacheconf
-
-
-valtercunha
-this is on my box
-most of them are owned by root
-but 2 folders are owned by apache
-so apache is the username for apache on my box
+Detailed notes stored elsewhere.
