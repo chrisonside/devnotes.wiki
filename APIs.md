@@ -10,20 +10,20 @@ Of course, external devs don't need an API to access your website data - they co
 
 If you are interacting with an official API, that agreement in place gives security to both parties - you (the external dev) have security as you'd know that the data you were pulling would always be available, and it'd be available in the format you were expecting. 
 
-Versioning in APIs is common (and is included in WADE too) - basically if the people controlling the API decide that they want to structure data in a different way, they'll release a version 2 of the API, however those external http requests based around version 1 will still work fine (unless version 1 is eventually deprecated - external devs would be warned in messages way beforehand though).
+Versioning in APIs is common (and is included in Ed's API too) - basically if the people controlling the API decide that they want to structure data in a different way, they'll release a version 2 of the API, however those external http requests based around version 1 will still work fine (unless version 1 is eventually deprecated - external devs would be warned in messages way beforehand though).
  
 So you don't make API requests from your html mark-up - you'll make the API request from your PHP or JavaScript (or other programming language). 
 
-In WADE for example, you'd make the API call in your js file, AJAX would be used to bring back a JSON feed, then you'd use jquery to echo out content to the page. 
+In Ed's API for example, you'd make the API call in your js file, AJAX would be used to bring back a JSON feed, then you'd use jquery to echo out content to the page. 
 
 In a PHP app, you might well use cURL to make a GET request, pull back a JSON feed and set the result to a variable/variables, which are then passed through to your partials. 
 
 cURL is simply a browser, like Chrome. But you can use cURL in the command line, and so it's popular for making requests from PHP applications to APIs. But you definitely don't need cURL as an essential when it comes to API's - it's just one tool available to you when interacting with APIs. 
 
-With WADE, in our main.js file, you'd do an API call like: 
+So with Ed's API, in our main.js file, you'd do an API call like: 
 	
 	function init() {
-		fetch('http://cmd-wade-api.pool.preprod.aws1.ipcdigital.co.uk/api/v1/postgroups?people:filter[tag]=people&people:filter[orderby]=menu_order&people:filter[order]=asc&intro:filter[tag]=intro', {
+		fetch('url-for-the-api-goes-here/api/v1/postgroups?people:filter[tag]=people&people:filter[orderby]=menu_order&people:filter[order]=asc&intro:filter[tag]=intro', {
 			intro: populateIntro,
 			people: populatePeople
 		});
