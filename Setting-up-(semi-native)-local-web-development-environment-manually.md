@@ -26,10 +26,10 @@ Note that each time you make an edit to an Apache file, you'll need to restart A
 
 This stuff is useful, even if it doesn't relate specifically to the Apache stuff (it came up when I was chatting to Eduardo).
  
-* pcp142353pcs:Sites chris$ - the pcp bit is my computer name, Sites is the folder which I'm in, and chris is the username I'm logged in as (in this case, my admin account)
+* pcp12345pcs:Sites chris$ - the pcp bit is my computer name, Sites is the folder which I'm in, and chris is the username I'm logged in as (in this case, my admin account)
 * Every Mac O/S has a / folder, which is the root of everything on that Mac O/S.  
-* Then there will be a /users folder where different people using this Mac can store their stuff. So when logged in to my admin account, I can see users called 'chris', 'creidy1016' and 'shared'. However, if I try and create an index.html file using touch in creidy1016 (i.e. another user's home folder), it will deny me, as I'm logged in as chris. 
-* When you do cd ~ this is shorthand for cd /users/chris (or whatever you are logged in as - e.g. it would take me to /users/creidy1016 if I was logged in on my normal account)
+* Then there will be a /users folder where different people using this Mac can store their stuff. So when logged in to my admin account, I can see users called 'chris', 'chris1234' and 'shared'. However, if I try and create an index.html file using touch in chris1234 (i.e. another user's home folder), it will deny me, as I'm logged in as chris. 
+* When you do cd ~ this is shorthand for cd /users/chris (or whatever you are logged in as - e.g. it would take me to /users/chris1234 if I was logged in on my normal account)
 * pwd tells you which folder you are in
 
 ##DocumentRoot
@@ -41,7 +41,7 @@ However, you can choose instead to set what your documentRoot is (a user level w
 
 Note that to see what your documentRoot is currently set as, you do the following: 
 
-	pcp142353pcs:/ chris$ grep --color DocumentRoot /etc/apache2/httpd.conf
+	pcp12345pcs:/ chris$ grep --color DocumentRoot /etc/apache2/httpd.conf
 	# DocumentRoot: The directory out of which you will serve your
 	DocumentRoot "/users/chris/Sites"
 	# This should be changed to whatever you set DocumentRoot to.
@@ -52,13 +52,13 @@ So in this example I'd already set the DocumentRoot to be /users/chris/Sites
 
 ####Configuring Sites folder
 
-As noted above, on a mulitple users system, e.g. on my Mac O/S, where I had two users, 'creidy1016' and 'chris'(my admin account), you can set up your local Apache web server to serve files for different users using the url 
+As noted above, on a mulitple users system, e.g. on my Mac O/S, where I had two users, 'chris1234' and 'chris'(my admin account), you can set up your local Apache web server to serve files for different users using the url 
 	
 	http://localhost/~username
 
 To do this, we need to create a new user config for Apache:
 
-	pcp142353pcs:Sites chris   $ sudo nano /etc/apache2/users/chris.conf
+	pcp12345pcs:Sites chris   $ sudo nano /etc/apache2/users/chris.conf
 	
 	(chris.conf in this example, as i'm logged in as chris).
 	   
@@ -77,7 +77,7 @@ And then you need to edit your local Apache web server config file, to enable us
 
 To edit the main Apache config file, it's: 
 
-	pcp142353pcs:Sites chris	$ sudo nano /etc/apache2/httpd.conf
+	pcp12345pcs:Sites chris	$ sudo nano /etc/apache2/httpd.conf
 
 These are helpful blogs telling you how to configure the Apache config file accordingly: 
 
