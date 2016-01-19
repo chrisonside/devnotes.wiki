@@ -127,4 +127,7 @@ Example by tutsplus was:
         	echo $output;
     	fi
 	done
-	
+
+#Notes on getting your BASH scripts onto your vagrant box
+
+See securely stored notes
