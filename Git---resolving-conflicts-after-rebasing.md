@@ -1,5 +1,5 @@
 
-Conflicts in GIF (e.g. when trying to rebase master)
+#Conflicts in GIF (e.g. when trying to rebase master)
 
 1) Look at the GIT message to see where the conflicts are 
 
@@ -13,7 +13,7 @@ git push yourbranchname
 
 
 
-Renamed files
+###Renamed files
 
 Git is clever enough to clock when files have been renamed
 http://stackoverflow.com/questions/30332637/git-rebase-master-resolving-conflicts-after-files-on-origin-remote-master-were/30346469#30346469
@@ -23,7 +23,7 @@ Actually I had attributed this conflict to the wrong thing.  I thought the confl
 So long story short, whilst I'd been stressing about the flagged file's name, actually all Git cared about was me fixing the conflict in the content. Once that conflict was resolved and I'd done a git add for that file, I was able to continue with the rebase. 
 
 
-Renaming files locally
+###Renaming files locally
 
 http://stackoverflow.com/questions/5551556/changing-file-names-in-git-repo
 
