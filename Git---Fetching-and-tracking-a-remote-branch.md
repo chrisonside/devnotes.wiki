@@ -7,7 +7,7 @@
 `git push origin remote-branch-name`
 
 ##Alternative - creating local branch that tracks remote branch
-This didn't work in one case, so instead I set up a local branch that tracked a remote branch, as per <http://stackoverflow.com/questions/9537392/git-fetch-remote-branch>
+The above didn't work in one case, so instead I set up a local branch that tracked a remote branch, as per <http://stackoverflow.com/questions/9537392/git-fetch-remote-branch>
 
 `git checkout --track -b origin/remote_branch_name`
 
