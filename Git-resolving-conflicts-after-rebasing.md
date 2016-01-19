@@ -28,27 +28,31 @@ So long story short, whilst I'd been stressing about the flagged file's name, ac
 http://stackoverflow.com/questions/5551556/changing-file-names-in-git-repo
 
 In each commit, git records the state of your source tree, rather than whether there was a rename (or whatever) that produced that state. So, if you just rename a file normally (rather than with git mv), the output of git status will be something like:
-# On branch master
-# Changed but not updated:
-#   (use "git add/rm <file>..." to update what will be committed)
-#   (use "git checkout -- <file>..." to discard changes in working directory)
-#
-#   deleted:    foo.txt
-#
-# Untracked files:
-#   (use "git add <file>..." to include in what will be committed)
-#
-#   bar.txt
-no changes added to commit (use "git add" and/or "git commit -a")
-If you then decide that you want to record the state of the tree with that file renamed, you can stage that change with:
- git rm foo.txt
- git add bar.txt
+
+	//On branch master
+	//Changed but not updated:
+	//(use "git add/rm <file>..." to update what will be committed)
+	//(use "git checkout -- <file>..." to discard changes in working directory)
+	deleted:    foo.txt
+
+	//Untracked files:
+	//(use "git add <file>..." to include in what will be committed)
+	bar.txt
+	//no changes added to commit (use "git add" and/or "git commit -a")
+	//If you then decide that you want to record the state of the tree with that file renamed, you can stage that change with:
+	git rm foo.txt
+	git add bar.txt
+
 ... then git status will show you:
-# On branch master
-# Changes to be committed:
-#   (use "git reset HEAD <file>..." to unstage)
-#
-#   renamed:    foo.txt -> bar.txt
+
+	//On branch master
+	//Changes to be committed:
+	//(use "git reset HEAD <file>..." to unstage)
+
+	renamed:    foo.txt -> bar.txt
+
 ... and you can commit that with git commit as usual:
-git commit -m "Renamed foo.txt to bar.txt"
+
+	git commit -m "Renamed foo.txt to bar.txt"
+
 The important point is to bear in mind is that when git tells you that a file has been renamed when you view history, that's because it has worked out that rename must have happened by comparing the state of the tree from one version to another - it doesn't mean that a rename operation was recorded in the history.
