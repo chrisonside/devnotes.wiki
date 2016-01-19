@@ -128,6 +128,6 @@ Example by tutsplus was:
     	fi
 	done
 
-#Notes on getting your BASH scripts onto your vagrant box
+###Notes on getting your BASH scripts onto your vagrant box
 
 See securely stored notes
