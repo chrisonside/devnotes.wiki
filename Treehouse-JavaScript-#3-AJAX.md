@@ -63,7 +63,7 @@ Step 1) Create an XMLHttpRequest Object:
 	var xhr = new XMLHttpRequest();
 	// You need to create a new XMLHttpRequestfor each AJAX call on the page
 	
-Step 2). Define the callback function: 
+Step 2). Define the callback function (which is also an event handler in this case, handling things after the onreadystatechange event): 
 
 Think of a callback as like leaving a note to the browse... give me a call when you're ready. To trigger the callback code, we use a special browser event (event is something that happens in the web browser) - e.g. submitting a form might be an event, but the callback might be code to then validate that form.
 	
@@ -102,13 +102,15 @@ The previous 3 steps prepared the browser and gave it all the info it needed to 
 	// In this case, we are just requesting a chunk of HTML, so we don't need to provide any arguments to send() method. 
 	// However, when you need to submit information to the server, like the user's input from a web form, you can pass the send method that data. 
 	
+***Each stage in the AJAX process involves a `ready state` - when a browser reaches a new step in the process, the `readystate of the request changes`.
+	
 ##Ajax Response formats
 
 Web Servers usually respond to AJAX request with a `text response` - could be a simple message like 'ok' or message received - so a HTML text snippet - for example if you submit a simple form, like submitting your details to a newsletter sign-up, then rather than take you to a new page, the AJAX response might just issue a text response which says you were successful in sending your details. 
 
 Or you could use AJAX to request a `static file` - meaning a file sitting on the web server. 
 
-If you're dealing with lots of data coming back from the server, it's a good idea to have a structured data format - so data that is ordered consistently, has identifiers that indicate what the data is, and is easy for javaScript to analyse and use - the process of breaking the data up into easily accessible chunks, is called parsing. `Two common data interchange formats are XML and javaScript`. 
+If you're dealing with lots of data coming back from the server, it's a good idea to have a structured data format - so data that is ordered consistently, has identifiers that indicate what the data is, and is easy for javaScript to analyse and use - the process of breaking the data up into easily accessible chunks, is called parsing. `Two common data interchange formats are XML and JSON`. 
 
 Whilst XML is ok, it takes a bit of work to get that working easily with javaScript - so JSON more commonly used when working with AJAX applications - `JSON is a more JavaScript like data format`.
 
@@ -122,7 +124,7 @@ Whilst XML is ok, it takes a bit of work to get that working easily with javaScr
 	
 		xhr.onreadystatechange = function() {
 			if(xhr.readyState === 4) {
-				document.getElementById('ajax-div').innerHTML(xhr.responseText);
+				document.getElementById('ajax-					div').innerHTML(xhr.responseText);
 			}
 		}
 	
@@ -153,9 +155,9 @@ Query string = one or more name/value pairs (separated by &).
 
 ##General rule, is that: 
 * If you're requesting something from a web server, like a chunk of HTML, search results, or photos from a flickr account, or tweets, it'd be GET. 
-* If you're sending information to be stored in a database, if the data is sensitive, or if you're sending lots of information from a form, use POST (you can use GET in conjoinction with a form, if the form info is not sensitive and is to make a simple request (or GET) from a web server).
+* If you're sending information to be stored in a database, if the data is sensitive, or if you're sending lots of information from a form, use POST (you can use GET in conjunction with a form, if the form info is not sensitive and is to make a simple request (or GET) from a web server).
 
-POST and GET requests require some encoding for characters are considered special (which would otherwise mean something in the context of the URL, so you need to encode them to avoid unwanted functionality occurring): 
+POST and GET requests require some encoding for characters which are considered special (characters which would otherwise mean something in the context of the URL, so you need to encode them to avoid unwanted functionality occurring): 
 
 	& => %26
 	space => +
@@ -176,13 +178,13 @@ With POST, you also need to set up a special header for the request - an instruc
 
 So we know AJAX can make request of a web server, and get responses back, but there are limitations on how you can use AJAX.
 
-`AJAX is normally limited by a web browser's same origin policy`, which controls how javaScript can controls how javaScript can access content from a web server. `In general, you can use AJAX to communicate from one page to another on the same web server`, but not to access other web servers. So in general, you could't have a webpage on your site using AJAX to communicate with another website, or a bank's website for example. 
+`AJAX is normally limited by a web browser's same origin policy`, which controls how javaScript can access content from a web server. `In general, you can use AJAX to communicate from one page to another on the same web server, but not to access other web servers`. So in general, you could't have a webpage on your site using AJAX to communicate with another website, or a bank's website for example. 
 
-Also, switching from http to https isn't allowed. 
+Also, `switching from http to https isn't allowed`. 
 
-You can't switch port numbers. The browser won't allow this either - so if you try and switch from the default port of 80 when doing your AJAX request, that'd be a no. 
+You `can't switch port numbers`. The browser won't allow this either - so if you try and switch from the default port of 80 when doing your AJAX request, that'd be a no. 
 
-You can't switch hosts. So you can't be on www.mypage.com and request a page from db.mypage.com - even though they share the same domain (mypage.com), they are different hosts (www and db)
+You `can't switch hosts`. So you can't be on www.mypage.com and request a page from db.mypage.com - even though they share the same domain (mypage.com), they are different hosts (www and db)
 
 ##Circumventing same origin policy
 
@@ -211,3 +213,59 @@ It also allows for even more complex types of authentication that require the we
 ##Also remember
 
 Ajax doesn't work unless you're viewing your page through a web server (LAMP, WAMP is fine)! Bare this in mind when doing dev work (if you open your site directly in a browser without going through a web server, your AJAX won't work).
+
+#Practice
+
+	var xhr = new XMLHttpRequest();
+	xhr.onreadystatechange = function() {
+		if(xhr.readyState === 4 && xhr.status === 200) {
+    		var sidebar = document.getElementById('sidebar');
+    		sidebar.innerHTML = xhr.responseText;
+    	}
+    };
+	xhr.open('GET', 'sidebar.html');
+	xhr.send();
+
+##More on readyState & HTTP status properties
+
+readyState goes from 0 (when XMLHttpRequest object is created) to 4 - 4 is the key readyState for us in the example above. 
+
+`4 is when the web server has sent everything it is going to send`. 
+
+However, you often want to check for more than just the readyState of 4, what if the request gets stuck along the way, which could happen for any number of reasons. 
+
+You could use the `status property` (the HTTP status code is another property of the request object) to help you too: 
+
+	var xhr = new XMLHttpRequest();
+	xhr.onreadystatechange = function(){
+		if (xhr.readystate === 4 && xhr.status === 200 ) {
+			// Then do something
+		}
+	}
+	
+The status property of the request object, is a number sent from the web server. 
+
+	200 = ok (standard response for a successful http request)
+	Other numbers are usually bad...
+	404 = status for file not found
+	401 = not authorised to access the url
+	500 = server has an error, or when the server side programming that's processing the request isn't working
+
+You can use the status property in your programming, for instance you could have a function which says if the status code is 200, do this code, but if it's a 404, display this message, else if it's a 500 status, show this message etc. 
+
+There is also a property called `responseText`, which tells you what the status is in words (e.g. ok, not found etc). You could even use that in your programming. 
+
+	if(hr.status === 404) {
+		alert(xhr.responseText);
+	}
+	
+####When to display error messages
+	
+It's very common, if you're doing an AJAX request for a little section of a web page, to not display an error message if it can't pull the data through - the users probably won't realise a little piece of the site is not pulling through, so you don't want to draw their attention to it by inputting an error message!
+
+However, if you are getting people to fill out a form and then post this using AJAX, if there's an error, it's more helpful to draw the users attention to it, and display a message saying what's wrong, and can they try again...
+
+
+##Formats we'll receive data in
+
+So far we've talked mainly about receiving data in the form of little snippets of HTML, but it's extremely common to receive data in the JSON format when working with AJAX (and sometimes XML).
