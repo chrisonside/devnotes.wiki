@@ -1,5 +1,5 @@
 
-#Treehouse JavaScript notes
+#TH JavaScript notes
 
 `JavaScript is made up of objects`
 
