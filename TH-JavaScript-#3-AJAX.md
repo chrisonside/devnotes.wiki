@@ -1,4 +1,4 @@
-#Treehouse JavaScript # - AJAX
+#TH JavaScript # - AJAX
 
 AJAX stands for Asynchronous JavaScript & XML. 
 
