@@ -1,4 +1,4 @@
-#Treehouse javascript notes #2
+#TH javascript notes #2
 
 ###Interactive Web pages with JavaScript
 
