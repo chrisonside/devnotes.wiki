@@ -5,3 +5,6 @@ Main thing was that I needed to install Grunt's command line interface globally,
 #NPM
 Grunt wasn't working when I ran the grunt commmand on a project I'd just got set up and working. The error message was Fatal error: `Unable to find local grunt`. This was because I hadn't run `npm install` on my project. NPM install looks in the `package.json` file to see what dependencies need to be fetched, such as grunt  itself, and various grunt plugins, like grunt-autoprefixer. Running npm install fetches everything required on that side of things, and I can now run grunt. 
 
+####Grunt watch
+This wasn't working at first as Sass wasn't installed. So I installed it globally, going to my home directory and then `sudo gem install sass`.
+
