@@ -1,4 +1,4 @@
-#TH JavaScript # - AJAX
+#TH JavaScript #3 - AJAX
 
 AJAX stands for Asynchronous JavaScript & XML. 
 
@@ -268,4 +268,117 @@ However, if you are getting people to fill out a form and then post this using A
 
 ##Formats we'll receive data in
 
-So far we've talked mainly about receiving data in the form of little snippets of HTML, but it's extremely common to receive data in the JSON format when working with AJAX (and sometimes XML).
+`To a web browser, the response, whether plain text, html or jSON, is simply a text response - a string of characters`.
+
+So far we've talked mainly about a web server responding with a text response - plain text or HTML - this is very common. 
+
+But it's also very common for the web server to send data in the JSON format (and sometimes XML) when working with AJAX.
+
+Whilst XML is a reliable data format, it doesn't work well with javaScript.
+
+`JSON is a way to use javascript to pass data around, ` using basic javascript arrays and objects to store data.
+
+###But remember: 
+To a web browser, the response, whether plain text, html or jSON, is simply a text response - a string of characters.
+
+##Vital to remember about JSON
+`Even though javaScript is formatted to look like javaScript, it ISN'T javaScript - it's a plain text string, just a bunch of characters that have no magical significance to your web browser.`
+
+***So in order to use JSON data, we need to take this string, and covert it into javaScript.***
+
+This is known as parsing - and all web browsers can do it easily, with one simple command.
+
+
+###2 ways to format JSON
+
+* Using array notation
+* Using object notation
+
+It's common to combine both.
+
+The problem with using arrays alone is that it's hard to tell what array elements are used for (you are just guessing based on their value, as there is no key). `That's where the object part of JavaScript Object Notation comes in handy`.
+
+javaScript object is a set of property/value (key/value) pairs, the key simply being a name to identify that property.
+
+####There is an additional requirement for JSON objects compared to regular javaScript objects...
+
+In JSON, you need to put double quotes around the key names (in javaScript, no quotes at all are required around the key names)
+
+In JSON, strings also require double quotes (unless it's a number or boolean).
+
+You can use JSONLint to check your JSON. Errors with JSON will get picked up by the console too.
+
+As soon as you have your data in a JSON format, it's easy to use javaScript to extract data from it. 
+
+##Note
+
+Also in the example they looked at on this course, they were only examining the JSON exchange of data from the front end, so just looking at the javascript that's needed to send the AJAX request and then processing the results. In real life, you'd also have to consider the programming on the server, like PHP, Python or Ruby, that receives the request and sends back the response. 
+
+**Note that it's rare to have to hand code JSON, as it's usually programmatically created by the web server.**
+
+##The following are all valid JSON:
+
+	1). An array of values
+	
+	[
+		"AJAX Basics", 
+		"JQuery Basics"
+	]
+	
+
+	2). As a javaScript object containing property name/value pairs
+
+	{
+		"course1" : "AJAX Basics", 
+		"course2" : "jQuery Basics"
+	}
+	
+	
+	3). As an array of javaScript objects
+	
+	[
+		{
+			"course" : "AJAX Basics"
+		},
+		{
+			"course" : "jQuery Basics"
+		}
+	]
+	
+
+###Practice
+
+var xhr = new XMLHttpRequest();
+xhr.onreadystatechange = function() {
+	if(xhr.readystate === 4) {
+		var employees = JSON.parse( xhr.responseText );
+	}
+}
+xhr.open('GET', 'data/employees.json');
+xhr.send();
+
+// Note that in a real life application, we would point to a server side script that would dynamically generate this JSON data with the most current information on our employees, but in this example we are using a plain text file (employees.json).
+
+If before the parse, you had done:
+
+	console.log( typeof xhr.responseText );
+
+It would have said 'string' in the console. As it's still just a string at that point, and needs to be converted to real javaScript.
+
+`JSON.parse is built into all web browsers, even IE8. It takes a string, and trys to convert it into a javaScript object`. In  our example, the text response from the web server was a JSON formatted string, from the employees.json file. 
+
+If your JSON is not formatted correctly, or is not JSON, and you try and parse it using JSON.parse, you'll get an error in the console.
+
+`When the JSON.parse method is complete, it returns a javaScript object`. 
+
+In our example, JSON.parse had converted the JSON string into a javaScript array of elements, that we can manipulate with javaScript. (Note that unlike other programming languages, arrays are considered a type of object in javaScript).  
+
+If you now did: 
+
+	console.log(typeof employees);
+	// console would say `object`.
+
+And if you now wrote:
+ 
+	console.log(employees)
+	// console would come back with an array of objects
