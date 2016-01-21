@@ -2,3 +2,6 @@ When I first spun up my vagrant box, I found that grunt wasn't playing nicely wi
 
 Main thing was that I needed to install Grunt's command line interface globally, <http://gruntjs.com/getting-started>, using `sudo npm install grunt-cli -g`. 
 
+#NPM
+Grunt wasn't working when I ran the grunt commmand on a project I'd just got set up and working. The error message was Fatal error: `Unable to find local grunt`. This was because I hadn't run `npm install` on my project. NPM install looks in the `package.json` file to see what dependencies need to be fetched, such as grunt  itself, and various grunt plugins, like grunt-autoprefixer. Running npm install fetches everything required on that side of things, and I can now run grunt. 
+
