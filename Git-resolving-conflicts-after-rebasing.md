@@ -1,7 +1,10 @@
 
 #Conflicts in GIF (e.g. when trying to rebase master)
 
-1) Look at the GIT message to see where the conflicts are 
+1) Look at the GIT message to see where the conflicts are. 
+
+* The bit between <<<<<<HEAD and ======== is what's in master. 
+* The code between ====== and >>>>>>>>> is the commit you're trying to add on top of master (the commit message will be listed next to >>>>>>>>).
 
 2) Go and change those files - take out unwanted or duplicate code. Also the >>>>> symbols. Save those files. 
 
