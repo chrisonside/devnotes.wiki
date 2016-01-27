@@ -382,3 +382,36 @@ And if you now wrote:
  
 	console.log(employees)
 	// console would come back with an array of objects
+	
+####Proessing the JSON data - (i.e. once you've parsed the JSON data into usable javaScript, what next)
+
+It's time to look at how to output that data to your page. It's common to do a simple mockup with html and css, to show how you want your page to look like after you've updated its content with JSON & AJAX. Then work backwards...
+
+	var xhr = new XMLHttpRequest();
+	xhr.onreadystatechange = function() {
+		if(xhr.readyState === 4){
+			var employees = JSON.parse(xhr.responseText);
+			var statusHTML = '<ul class="bulleted">';
+			for(var i = 0; i < employees.length; i++) {
+				if(employees[i].inOffice === true){
+					statusHTML += '<li class="in">';
+				} else {
+					statusHTML += '<li class="out">';
+				}
+				statusHTML += 'employees[i].name';
+				statusHTML += '</li>';
+			}
+			statusHTML += '</ul>';
+			document.getElementByID('employeeList').innerHTML = statusHTML;
+		}
+	}
+	xhr.open('GET', 'data/employees.json');
+	xhr.send();
+	
+So in this example we load the JSON data file via AJAX, and then use javascript to convert this data to HTML.
+
+In a real life application, we'd probably be receiving data that was retrieved from a database and converted into JSON by a web server. ***But all of the programming at our end would be the same.***
+
+#####If you have multiple AJAX requests, remember to use different variable names for each!
+
+So `not just var xhr` each time or you'll overwrite other AJAX requests. 
