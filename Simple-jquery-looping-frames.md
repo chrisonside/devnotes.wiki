@@ -1,11 +1,11 @@
-var counter = 0;
-var frames = $('.frame');
-var numberFrames = (frames.length - 1);
+    var counter = 0;
+    var frames = $('.frame');
+    var numberFrames = (frames.length - 1);
 
-// Wait for five seconds, then start frame rotations
-setTimeout(function(){
-    rotateFrames();
-}, 5000);
+     // Wait for five seconds, then start frame rotations
+    setTimeout(function(){
+       rotateFrames();
+    }, 5000);
 
     function rotateFrames() {
 
