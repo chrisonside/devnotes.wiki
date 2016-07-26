@@ -2,6 +2,15 @@
 
 I've installed: 
 
+* `Node.js` and with it, `NPM`
+
+		Node.js was installed at /usr/local/bin/node
+		
+		npm was installed at /usr/local/bin/npm
+		Make sure that /usr/local/bin is in your $PATH.
+		
+	I installed Node so that I could install `Firebase tools`, which requires node.js
+
 * `HomeBrew`
 * `cURL` (via the cURL website, and then looking at <https://www.youtube.com/watch?v=M0HDsZFQyGo>)
 * `MAMP`
