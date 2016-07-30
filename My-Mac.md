@@ -13,7 +13,7 @@ I've installed:
 
 Note: 
 
-* I've uninstalled MAMP, as it was clashing with my semi-manual dev environment set-up
+* I've uninstalled MAMP, as it was clashing with my semi-native dev environment set-up
 
 
 
