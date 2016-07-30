@@ -6,11 +6,14 @@ I've installed:
 * Node.js & NPM
 * Composer
 * Homebrew
-* MAMP
 * SQL Server
 * Firebase CLI
 * cURL
 * Cake PHP
+
+Note: 
+
+* I've unistalled MAMP
 
 
 
