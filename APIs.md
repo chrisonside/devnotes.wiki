@@ -2,6 +2,10 @@
 
 When you create an API for your website/app, you are basically creating a website that external devs can access to pull data. Some APIs allow external devs to POST, DELETE and PUT too (known as RestAPIs, which are APIs that are built with GET, POST, DELETE and PUT at their heart.). 
 
+Here's an intro to the Workstack API:
+`Welcome to the Workstack API reference.
+The Workstack API is organized around REST. Our API has predictable, resource-oriented URLs, and uses HTTP response codes to indicate API errors. We use built-in HTTP features, like HTTP authentication and HTTP verbs, which are understood by off-the-shelf HTTP clients. JSON is returned by all API responses, including errors.`
+
 Lots of APIs though will not want you to be deleting or posting - the Nasa API for instance just allows you to make GET requests to retrieve data.
 
 So creating an API for external devs amounts to creating an agreement as to what data they can get, and in what format it will be returned. 
