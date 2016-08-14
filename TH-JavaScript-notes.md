@@ -1266,7 +1266,7 @@ If you're calling elements by ID or class name, there are various javascript met
 
 * Keyboard and Mouse events
 
-##jQuery APU documentation
+##jQuery API documentation
 
 Note that in the jQuery API documentation, some methods are duplicated in the various `documentation categories` - so addClass for instance appears in both the Attributes and CSS documentation categories. 
 
