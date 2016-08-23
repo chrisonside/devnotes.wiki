@@ -1,6 +1,5 @@
-#JavaScript Design Patterns
 
-Based on this article - <https://scotch.io/bar-talk/4-javascript-design-patterns-you-should-know>
+<https://scotch.io/bar-talk/4-javascript-design-patterns-you-should-know>
 
 ###Module Pattern
 
@@ -12,15 +11,15 @@ You create the private universe/scope via IIFE (immediately invoked function exp
 
 This closure returns an object, rather than a function. Code outside of our closure can't access the private variables as it's not in the same scope.
 
-(function(){
+	(function(){
 
-	// Private variables and functions are declared here
+		// Private variables and functions are declared here
 	
-	return {
-		// Your public variables and/or functions are declared here, and returned as part of the object
-	}
+		return {
+			// Your public variables and/or functions are declared here, and returned as part of the object
+		}
 
-})();
+	})();
 
 Example of module pattern:
 
@@ -91,4 +90,6 @@ Now if you run:
 Note that despite being able to call showNums.first(), `showNums.methodToExpose` returns undefined (i.e. you are unable to reference the private methods. A disadvantage of this is unit testing challenges, and the fact that public behaviours are non-overridable. )
 
 	
+
+
 
