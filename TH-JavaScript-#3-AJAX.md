@@ -124,7 +124,7 @@ Whilst XML is ok, it takes a bit of work to get that working easily with javaScr
 	
 		xhr.onreadystatechange = function() {
 			if(xhr.readyState === 4) {
-				document.getElementById('ajax-					div').innerHTML(xhr.responseText);
+				document.getElementById('ajax-div').innerHTML(xhr.responseText);
 			}
 		}
 	
@@ -282,7 +282,7 @@ Whilst XML is a reliable data format, it doesn't work well with javaScript.
 To a web browser, the response, whether plain text, html or jSON, is simply a text response - a string of characters.
 
 ##Vital to remember about JSON
-`Even though javaScript is formatted to look like javaScript, it ISN'T javaScript - it's a plain text string, just a bunch of characters that have no magical significance to your web browser.`
+`Even though JSON is formatted to look like javaScript, it ISN'T javaScript - it's a plain text string, just a bunch of characters that have no magical significance to your web browser.`
 
 ***So in order to use JSON data, we need to take this string, and covert it into javaScript.***
 
