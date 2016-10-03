@@ -39,12 +39,15 @@ So JSONP:
 
 	$(document).ready(function() {
 		$('button').click(function(){
+			
 			$('button').removeClass('selected');
 			$(this).addClass('selected');
-			// The ?jsoncallback=? query string tells Flickr that we are making a JSONP request
-			// Many websites use this same convention?jsoncallback=? query string
+			
+			// The ?jsoncallback=? query string tells Flickr that we are making a JSONP request. Many websites use this same convention ?jsoncallback=? query string
 			var $flickrAPI = 'http://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?';
+			
 			var $animal = $(this).text();
+			
 			// Remember that jQuery expects data argument to be in the form of javaScript object
 			var $flickrOptions = {
 				// We got the tags option from the Flickr API documentation
@@ -54,8 +57,17 @@ So JSONP:
 			
 			// data represents the JSON data returned by jQuery
 			// jQuery parsed the returned JSON string from the server, so the data is actual javaScript at this point
+			
 			function $displayPhotos(data) {
-				/ Do something
+				var photoHMTL = '<ul>';
+				// data.items contains the images info
+				$.each(data.items, function(i, photo){
+					photoHTML += '<li>';
+					photoHTML += '<a href="' + photo.link + '" class="image">';
+					photoHTML += '<img src="' +  photo.media.m + '"></a></li>'; 
+				});
+				photoHTML += '</ul>';
+				$('#photos').html(photoHTML);
 			}
 		
 			$.getJSON($flickerAPI, $flickrOptions, $displayPhotos);
@@ -75,8 +87,38 @@ So JSONP:
 		 	);
 
 
-
-
-
-
-
+Or could change things so that I searched Flickr based on what a user typed into a form... 
+		
+	$(document).ready(function() {
+  
+	var flickerAPI = "http://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?";
+	
+	$('form').submit(function (evt) {
+    	var $submitButton = $('#submit');
+    	var $searchField = $('#search');
+    	evt.preventDefault();
+    	$searchField.prop("disabled",true);
+    	$submitButton.attr("disabled", true).val("searching....");
+    	var animal = $searchField.val();
+    	$('#photos').html('');
+    	$.getJSON(flickerAPI, {
+        	tags: animal,
+        	format: "json"
+      	},
+    	function(data){
+      		var photoHTML = '';
+      		if (data.items.length > 0) {
+        	$.each(data.items,function(i,photo) {
+          		photoHTML += '<li class="grid-25 tablet-grid-50">';
+          		photoHTML += '<a href="' + photo.link + '" class="image">';
+          		photoHTML += '<img src="' + photo.media.m + '"></a></li>';
+        	}); // end each
+      	} else {
+        	photoHTML = "<p>No photos found that match: " + animal + ".</p>"
+      	}
+      	$('#photos').html(photoHTML);
+      	$searchField.prop("disabled", false);
+      	$submitButton.attr("disabled", false).val("Search");
+    	}); // end getJSON
+    }); // end click
+	}); // end ready
