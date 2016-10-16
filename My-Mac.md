@@ -6,6 +6,7 @@ I've installed:
 * Node.js & NPM
 * Composer
 * Homebrew
+* GULP
 * SQL Server
 * Firebase CLI
 * cURL
