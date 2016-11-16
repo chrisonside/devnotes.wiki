@@ -12,6 +12,7 @@ I've installed:
 * cURL
 * Cake PHP
 * Ruby 2.0.0 (but not RVM, I uninstalled this)
+* XCode Command Line Tools
 
 Note: 
 
