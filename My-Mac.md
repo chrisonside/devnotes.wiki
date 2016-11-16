@@ -11,6 +11,7 @@ I've installed:
 * Firebase CLI
 * cURL
 * Cake PHP
+* RVM & Ruby 2.0.0
 
 Note: 
 
