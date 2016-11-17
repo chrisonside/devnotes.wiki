@@ -11,8 +11,8 @@ I've installed:
 * Firebase CLI
 * cURL
 * Cake PHP
-* Ruby 2.0.0 (but not RVM, I uninstalled this)
-* rbenv
+* Ruby 2.2.2 (but not RVM, I uninstalled this)
+* rbenv (I [edited](http://stackoverflow.com/questions/10940736/rbenv-not-changing-ruby-version) PATH and bash_profile in order to point to rbenv version of ruby)
 * XCode Command Line Tools
 * Bundler (package manager) 1.13.6
 
