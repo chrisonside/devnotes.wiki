@@ -9,3 +9,7 @@ Git will merge lots of the files automatically for you. Where there are conflict
 When you're looking in files with conflicts, the Head to ====== section is your code, the stuff below is the master version which you're merging in (this is the other way round to rebasing).
 
 After you've resolved these in your text editor, just commit those files, it pre-populates the commit message for you.
+
+###If you're working on a project with lots of people
+
+It might well be best to git merge over git rebase, or else it could take ages to get your work checked in as you might take ages adding each of your commits when rebasing master, and you'll have to repeat this over and over if master keeps getting updated with other people's work. Whereas git merge will merge your work in much quicker (in one go I think, rather than adding each commit individually).  
