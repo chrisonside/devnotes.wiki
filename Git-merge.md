@@ -8,7 +8,7 @@ Git will merge lots of the files automatically for you. Where there are conflict
 
 When you're looking in files with conflicts, the Head to ====== section is your code, the stuff below is the master version which you're merging in (this is the other way round to rebasing).
 
-After you've resolved these in your text editor, just commit those files, it pre-populates the commit message for you.
+After you've resolved these conflicts in your text editor, run git status, then git add those files where you've resolved those conflicts (so that they are added to the impending merge commit). Then finally just commit all of the files - Git will have pre-populated the merge commit message for you.
 
 ###If you're working on a project with lots of people
 
