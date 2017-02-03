@@ -14,7 +14,7 @@ Whilst web applications often provide their own authentication and authorization
 
 4). If you check the .htpasswd file now, you'll see the encrypted password for each user.
 
-5).  You then need to configure Apache to check the .htpasswd file before serving our restricted content. In the Directory settings of your Apache config file (e.g. etc/apache/vhosts.d/yoursubdomain.timeincsite.com.conf):  
+5).  You then need to configure Apache to check the .htpasswd file before serving our restricted content. In the Directory settings of your Apache config file (e.g. etc/apache/vhosts.d/yoursubdomain.yoursitename.com.conf):  
 	
 	<Directory />
         Options FollowSymLinks
