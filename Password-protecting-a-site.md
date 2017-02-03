@@ -19,7 +19,7 @@ Whilst web applications often provide their own authentication and authorization
 	<Directory />
         Options FollowSymLinks
         AllowOverride None
-        AuthUserFile /var/www/yoursubdomain.timeincsite.com/.htpasswd
+        AuthUserFile /var/www/yoursubdomain.yoursitename.com/.htpasswd
         AuthGroupFile /dev/null
         AuthName EnterPassword
         AuthType Basic
@@ -28,8 +28,8 @@ Whilst web applications often provide their own authentication and authorization
 
 If it's an HTTPS site, make sure to add the above to both the `<VirtualHost *:80>` and `<VirtualHost *:443>` sections of the vhost file.
 
-6). Finally, you need to edit the spec.in file (which contains instructions that the Time Inc build system uses to create and install your project). In the `%install` section, add: 
+6). Finally, you need to edit the spec.in file (which contains instructions that the build system uses to create and install your project). In the `%install` section, add: 
 
-	cp .htpasswd $RPM_BUILD_ROOT/var/sites/yoursubdomain.timeincsite.com/.htpasswd
+	cp .htpasswd $RPM_BUILD_ROOT/var/sites/yoursubdomain.yoursitename.com/.htpasswd
 
 8). You can now build your site and release it. You shouldn't need to restart Apache. When a user goes to the URL, they'll now be prompted to enter the username and password that you created.
