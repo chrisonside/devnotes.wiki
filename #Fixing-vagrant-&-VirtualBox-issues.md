@@ -21,7 +21,7 @@ Then when you run `vagrant up chrisbox_web_p1` again, it should work.
  
 When cleaning up the `~/VirtualBox\ VMs/` folder, I also removed the `chrisbox-web-p1` VM, as well as the longer named VMs (e.g. `vagrant-vbox_chrisbox_web_p1_12345`). 
 
-I now got a new error when I tried to vagrant up wade_web_p1:
+I now got a new error when I tried to vagrant up chrisbox_web_p1:
 	
 	Your VM has become "inaccessible." Unfortunately, this is a critical error with VirtualBox that Vagrant can not cleanly recover from. Please open VirtualBox and clear out your inaccessible virtual machines or find a way to fix them.
 
