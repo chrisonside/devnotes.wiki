@@ -1,4 +1,4 @@
-##jQuery AJAX + API calls (Treehouse 5...)
+##jQuery AJAX + API calls
 
 So all websites let you use a web browser to visit them. 
 
