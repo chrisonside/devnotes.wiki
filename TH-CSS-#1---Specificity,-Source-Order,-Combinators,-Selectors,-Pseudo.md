@@ -1,5 +1,5 @@
 
-#Treehouse CSS course
+#Treehouse CSS course #1
 
 Handles presentation layer of a web page. 
 
