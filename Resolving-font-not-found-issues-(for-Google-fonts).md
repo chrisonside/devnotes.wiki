@@ -1,6 +1,4 @@
-#Downloading google fonts to your machine
-
-If you get a message when you open a file in Photoshop asking you to resolve fonts that you don't have: 
+If you get a message when you open a PSD in Photoshop, asking you to resolve fonts that you don't have: 
 
 1). Download the font from Google Fonts to your computer. 
 
