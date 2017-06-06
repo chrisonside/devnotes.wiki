@@ -8,7 +8,7 @@ So an Application Programming Interface provides the method for connecting your 
 
 An API defines what you can get from a web server, and how you can get it. 
 
-Some websites also provide javascript a API, so you can access data directly from a webpage using AJAX. This way, you won't need to add any server-side programming to your web server to get the goodies. 
+Some websites also provide a javascript API, so you can access data directly from a webpage using AJAX. This way, you won't need to add any server-side programming to your web server to get the goodies. 
 
 API keys are common place, so that API owners can identify you. Sites often have limits on calls to the API in a day (or they might charge you after a certain number of requests), and they can revoke API keys if you flaunt these rules. Some sites like Flickr have a slimmed down version of their API that doesn't require an API key - but on Flickr if you want the whole API experience you'll need an API key. 
 
