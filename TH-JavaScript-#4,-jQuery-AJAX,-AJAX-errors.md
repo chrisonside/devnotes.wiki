@@ -18,12 +18,12 @@ So `.load()` is a jQuery method, which is shorthand for requesting a chunk of HT
 * <https://api.jquery.com/category/ajax/shorthand-methods/>
 * These methods perform the more common types of Ajax requests in less code.
 
-E.g. Whilst jquery's load() method uses less code, you could also use jQuery's get() method for example.
+E.g. Whilst jquery's load() method uses less code, you could also use jQuery's $.get(..) method for example.
 
 		$.get(url, data, callback);
 		// data is any data you want to send to the web server, which is added as a query string
 
-The get function is one of the javascript functions that doesn't require a selector (actually it doesn't work with a selector). 
+The $.get() function is one of the javascript functions that doesn't require a selector (actually it doesn't work with a selector). 
 
 e.g. $.get('sidebar.html', function(response) {
 	$('#target').html(response);
