@@ -56,11 +56,11 @@ Different methods work for different situations.
 E.g. the load() method must be chained onto a jQuery selection. e.g. $('#element').load('page.html');
 The selector identifies where on the page the .load() method should insert the response.
 
-The getJSON() jQuery method loads JSON-encoded data from the server using a GET HTTP request - this is almost the same as get(), except getJSON() also parses the returned JSON file (so it is now JavaScript!)
+The $.getJSON() jQuery method loads JSON-encoded data from the server using a GET HTTP request - this is almost the same as $.get(), except $.getJSON() also parses the returned JSON file (so it is now JavaScript!)
 
 #####$.each(array_or_object, callback);
 
-.each is a jQuery method for looping through an array of items - it does the same thing as a JavaScript for loop, but uses less code. As it's a jQuery general utility method, it's just $.each rather than being applied to a selector. And the callback function itself accepts two arguments, which are index and value (these arguments are provided by the each() method). You can rename these arguments if you like, so function(index, employee) for example.  
+$.each is a jQuery method for looping through an array of items - it does the same thing as a JavaScript for loop, but uses less code. As it's a jQuery general utility method, it's just $.each rather than being applied to a selector. And the callback function itself accepts two arguments, which are index and value (these arguments are provided by the each() method). You can rename these arguments if you like, so function(index, employee) for example.  
 
 So for example: 
 
