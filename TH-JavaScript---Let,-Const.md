@@ -1,4 +1,4 @@
-#Const & Let
+# Const & Let
 
 The old school way, var, can occasionally cause unexpected behaviour. It's better to use the new ES6 keywords const and let
 
@@ -6,7 +6,7 @@ In fact, the use of var is no longer considered good practice, since there are n
 
 So just use const as your default, changing to let as and when you need to reassign variables. 
 
-####Const and let - block level scope
+#### Const and let - block level scope
 
 Both const and let have BLOCK LEVEL SCOPE. 
 
@@ -14,7 +14,7 @@ A block of code is anything between curly braces
 
 This means that variables declared via let or const are not available outside of the block in which they are declared.
 
-####Issues with var
+#### Issues with var
 
 A classic issue that happens with the var keyword, is scoping issues where people leave the var keyword out of their function and reach out into the global environment to overwrite a variable value. 
 	
@@ -27,7 +27,7 @@ A classic issue that happens with the var keyword, is scoping issues where peopl
 	
 These issues can be hard to spot, but using const helps you spot the mistake - as any inadvertent reaching outside of a function to change a const variable value will result in a console error.
 
-#####const
+##### const
 
 short for constant - use when the value of the variable will not change
 
@@ -75,7 +75,7 @@ And for an object:
 	
 So const doesn't prevent complex objects like arrays and objects from being modified - const just prevents them from being overwritten completely.
 	
-####let
+#### let
 
 Use this when you'll want to reassign a variable
 
