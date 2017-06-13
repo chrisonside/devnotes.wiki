@@ -51,12 +51,12 @@ Constructor functions help keep your programming DRY and your code organised.
 		}
 	}
 
-	var diceRoll = new Dice(6);
-	var diceRoll10 = new Dice(10);
+	var dice6 = new Dice(6);
+	var dice10 = new Dice(10);
 
-	console.log(dice.rollDice === dice10.rollDice); // FALSE
+	console.log(dice6.rollDice === dice10.rollDice); // FALSE
 
-The reason it is false (and why the dice.rollDice method is not the same as the dice10.rollDice method), despite them doing the same thing and us having only written the method once, is that: 
+The reason it is false (and why the dice6.rollDice method is not the same as the dice10.rollDice method), despite them doing the same thing and us having only written the method once, is that: 
 
 * `every time the new Dice constructor is called, we're running the code in the constructor block again and again
 * So every time we run the new Dice constructor, we're assigning sides to the newly created sides property
