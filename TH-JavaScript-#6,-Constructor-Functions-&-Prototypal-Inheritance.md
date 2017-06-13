@@ -43,18 +43,18 @@ Constructor functions help keep your programming DRY and your code organised.
 
 ## Dice constructor: 
 
-    function Dice(sides) {
-	this.sides = sides;
-	this.rollDice = function(){
-		var randomNum = Math.floor(Math.random() * this.sides) + 1;
-		return randomNum;
+	function Dice(sides) {
+		this.sides = sides;
+		this.rollDice = function(){
+			var randomNum = Math.floor(Math.random() * this.sides) + 1;
+		   	return randomNum;
+		}
 	}
-    }
 
-var diceRoll = new Dice(6);
-var diceRoll10 = new Dice(10);
+	var diceRoll = new Dice(6);
+	var diceRoll10 = new Dice(10);
 
-console.log(dice.rollDice === dice10.rollDice); // FALSE
+	console.log(dice.rollDice === dice10.rollDice); // FALSE
 
 The reason it is false (and why the dice.rollDice method is not the same as the dice10.rollDice method), despite them doing the same thing and us having only written the method once, is that: 
 
@@ -70,15 +70,15 @@ Well one (bad!) option would be to extract the anonymous function out of your co
 
 e.g. 
 
-function diceRoll(){
-	var randomNum = Math.floor(Math.random() * this.sides) + 1;
-		return randomNum;
-}
+	function diceRoll(){
+		var randomNum = Math.floor(Math.random() * this.sides) + 1;
+			return randomNum;
+	}
 
-function Dice(sides) {
-	this.sides = sides;
-	this.rollDice = diceRoll;
-}
+	function Dice(sides) {
+		this.sides = sides;
+		this.rollDice = diceRoll;
+	}
 
 However, this isn't great, as you'd end up with cluttered code, as you'd get lots of random functions not connected to any constructor functions, floating around in your code. In a larger app this could make the code hard to organise. 
 
@@ -111,16 +111,16 @@ So instead of the roll method being defined for every instance when we construct
 
 So: 
 
-function Dice(sides) {
-	this.sides = sides;
-}
+	function Dice(sides) {
+		this.sides = sides;
+	}
 
-Dice.prototype.roll = function(){
-	var randomNum = Math.floor(Math.random() * this.sides) + 1;
+	Dice.prototype.roll = function(){
+		var randomNum = Math.floor(Math.random() * this.sides) + 1;
 		return randomNum;
-};
+	};
 
-var dice = new Dice(6);
+	var dice = new Dice(6);
 
 So what happens when we call dice.roll now? 
 
