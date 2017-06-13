@@ -41,15 +41,15 @@ In a social app you'd have friend objects, favourite objects etc.
 
 Constructor functions help keep your programming DRY and your code organised. 
 
-Dice constructor: 
+## Dice constructor: 
 
-function Dice(sides) {
+    function Dice(sides) {
 	this.sides = sides;
 	this.rollDice = function(){
 		var randomNum = Math.floor(Math.random() * this.sides) + 1;
 		return randomNum;
 	}
-}
+    }
 
 var diceRoll = new Dice(6);
 var diceRoll10 = new Dice(10);
