@@ -60,7 +60,7 @@ The reason it is false (and why the dice6.rollDice method is not the same as the
 
 * `every time the new Dice constructor is called, we're running the code in the constructor block again and again
 * So every time we run the new Dice constructor, we're assigning sides to the newly created sides property
-* And we're assigning a new property roll again, with an anonymous function. 
+* And we're assigning a new property rollDice again, with an anonymous function. 
 
 This means that our programme is taking up more space in the computers RAM or memory, which can cause your app or the whole browser itself to slow down. Whilst modern computers can handle this, it would be an issue in older computers, or if you wanted to embed your application in electronics for instance, where there is very little RAM/memory available. 
 
@@ -150,7 +150,7 @@ Another e.g.
 
 `What happens when there are objects with similar properties and behaviour?` - it's not efficient to create separate constructor functions for each object, especially if the objects share the same behaviour. 
 
-This is where inheritance comes in - a programming technique that let's your share the same code between similar types. 
+This is where inheritance comes in - a programming technique that let's you share the same code between similar types. 
 
 E.g. if we had a playlist app that worked with song objects, and you also wanted to have movie objects... 
 
