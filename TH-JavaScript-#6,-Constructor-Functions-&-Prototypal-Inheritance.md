@@ -82,7 +82,7 @@ e.g.
 
 However, this isn't great, as you'd end up with cluttered code, as you'd get lots of random functions not connected to any constructor functions, floating around in your code. In a larger app this could make the code hard to organise. 
 
-##Prototype property
+## Prototype property
 
 JavaScript provides a way to organise our code with constructor functions, using the special property Prototype. 
 
@@ -146,7 +146,7 @@ Another e.g.
 		this.health--;
 	};
 
-##Inheritance
+## Inheritance
 
 `What happens when there are objects with similar properties and behaviour?` - it's not efficient to create separate constructor functions for each object, especially if the objects share the same behaviour. 
 
@@ -165,13 +165,13 @@ Order the javaScript interpreter follows when you access a property or method on
 
 This shows how powerful javaScript's OO approach to programming. `Prototypes let you encapsulate code and share the code with related objects really easily`.
 
-#####call() method
+##### call() method
 
 In javaScript you can call any function programatically using the call() method. Functions (just like strings and arrays) are objects themselves and have properties (e.g. prototype) and methods (like call()).
 
 Call() allows us to execute a function, but where we can specify what the function should use as `this`.
 
-#####Creating inheritance in javaScript example
+##### Creating inheritance in javaScript example
 
 	function Media(title, duration) {
 		this.title = title;
