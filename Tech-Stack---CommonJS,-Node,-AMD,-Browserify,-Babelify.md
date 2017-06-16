@@ -1,6 +1,6 @@
-####Current tech stack
+#### Current tech stack
 
-#CommonJS (design/loading pattern)
+# CommonJS (design/loading pattern)
 
 <https://www.leanpanda.com/blog/2015/06/28/amd-requirejs-commonjs-browserify/>
 
@@ -8,7 +8,7 @@ CommonJS and AMD are two different specs for creating modules in JavaScript.
 
 Javascript, as is well known, has no native mechanism capable of managing dependencies between files. That is to say, it has no equivalent of Ruby’s require or Sass’s @import. For years, we’ve just sidestepped this limitation by making use of a mix of anonymous functions and the global namespace... 
 
-#####Globals
+##### Globals
 
 	// Global pattern
 
@@ -25,7 +25,7 @@ Javascript, as is well known, has no native mechanism capable of managing depend
 	
 Drawback of Globals sidestep though, was that as no dependency tree was generated, the specifying of the ordering of inclusion of modules was up to the dev - which was easy to screw up, which led to `TypeError: undefined is not a function` error messages...
 
-#####CommonJS
+##### CommonJS
 `Node.js got around this by using the CommonJS pattern` (specced by the CommonJS committee). This is straight forward and provides the required module encapsulation. 
 
 The `require() function does a lot of legwork in CommonJS`, reading the content of specified local files, evaluating them and returning the content of the object module.exports. All the stuff not exposed to the module.exports object remains private. 
@@ -46,7 +46,7 @@ The `require() function does a lot of legwork in CommonJS`, reading the content 
 However, the call to require is synchronous, so it is not well adapted to in-browser use. `Unfortunately, the fact that the call to require() is synchronous means that it is not well adapted to in-browser use, given that the dynamic loading of the Javascript file itself has to be asynchronous.`
 
 
-####Side note on require()
+#### Side note on require()
 
 `Most programming languages / frameworks have a way to split your code into modules while developing and then bundle them together into a single "thing" when you execute. Node.js does this by using a require method.`
 <https://www.quora.com/What-exactly-do-the-tools-Browserify-and-Babelify-actually-do-eg-in-conjunction-with-gulp>
@@ -60,7 +60,7 @@ So let's first start with making the distinction between Javascript in a web bro
 Note that require() is not standard javaScript - require() is actually built into Node.js to load modules. require() is a special function call defined as part of the CommonJS spec. In node, it resolves libraries and modules in the Node search path.
 
 
-####Further notes on CommonJS
+#### Further notes on CommonJS
 
 <https://www.safaribooksonline.com/library/view/learning-javascript-design/9781449334840/ch11s03.html>
 
@@ -95,7 +95,7 @@ So CommonJS modules contain two primary parts:
 Whilst CommonJS is supported by various loaders and frameworks, including Node on the server-side and curl.js in-browser, as per the notes above, CommonJS, which relies heavily on the require() function, which is synchronous, is not best suited to client-side development. Some devs opt for CommonJS when a module can be used in a server-side environment, and using AMD if that's not the case. 
 
 
-#####AMD
+##### AMD
 As a response to the in-browser conundrum, `CommonJS defined AMD (Asynchronous Module Definition)`, an asynchronous variant for module loading which is far easier to use in-browser. 
 	
 	// calculator.js
@@ -117,7 +117,7 @@ Here, you:
 	
 `AMD is less elegant than the Node.js CommonJS pattern, but was the only available option for browsers`
 
-#####EMCASCRIPT6 proposes a solution:
+##### EMCASCRIPT6 proposes a solution:
 
 	// calculator.js
 	export function sum(a, b) { return a + b }
@@ -128,7 +128,7 @@ Here, you:
 
 Note that the import keyword is set to synchronous, however the import mechanism could still be implemented in browsers (rather than just by Node.js or server side systems) - browsers would have to carry out a static analysis of the code prior to evaluating the body of JavaScript files, in order to clock any eventual import to be loaded upstream from the evaluation of the code itself.
 
-#####State of play in 2015...
+##### State of play in 2015...
 Until there is global support for the new universal ES6 syntax, a dev creating a JavaScript library needs to ensure their module is compatible with all three of the loading patterns - Globals, CommonJS and AMD. If your library supports all three it supports UMD, Universal Module Definition. Most libraries developed today do support UMD, and so can be used in any runtime environment, whether server side or client-side.
 
 N.b. `runtime environment` - as soon as a software programme is executed, it's in a runtime state, where it can send instructions to the computer's processor and access the computer's memory (RAM) and other system resources <http://techterms.com/definition/rte>. When we write programs, we need to test it in the runtime environment, so software dev programs often include an RTE component that allows the dev to test the program while it is running - where we can track the instructions being processed, and debug any errors that arise. 
@@ -145,7 +145,7 @@ Distinguish RTE from Development Environments and Build Environments. You will t
 
 So `which module loading mechanism should we use to write our client-side application`? Is AMD the only solution? And which module database should we use? There are various popular solutions... 
 
-####Browserify & NPM
+#### Browserify & NPM
 
 Whilst `AMD (and require.js) + Bower` is popular, we are using the module loader and module database combo of `Browserify + NPM`. 
 
@@ -163,7 +163,7 @@ FINISH these notes on browserify!!
 
 
 
-#Node.js
+# Node.js
 
 Node.js is a server side platform, built on Chrome's JavaScript V8 Engine. 
 
@@ -199,7 +199,7 @@ You can test Node's REPL environment (read-eval-print loop):
 	>
 
 
-####Key features of Node.js: 
+#### Key features of Node.js: 
 
 * Asynchronous and Event Driven
 
@@ -218,7 +218,7 @@ Node.js applications never buffer any data - they simply output the data in chun
 Node.js uses a single threaded model with event looping - traditional servers (like Apache HTTP Server) create limited threads to handle requests. Programs on Node.js can therefore deal with a higher number of requests.
 
  
-##NPM - Node Package Manager
+## NPM - Node Package Manager
 
 <https://www.sitepoint.com/beginners-guide-node-package-manager/>
 
@@ -238,7 +238,7 @@ It's common to build larger scale solutions out of these small building blocks (
 
 The module based approach is very common - whether you are pulling in packages from devs around the world, or getting your own team to write small modules that do one thing well. This also makes it easy to reuse code across projects. 
 
-######Different kinds of modules in NPM
+###### Different kinds of modules in NPM
 
 1). Node modules
 
@@ -248,14 +248,14 @@ NPM started as the Node Package Manager after all, so you'll find lots of module
 
 3). Modules that can be used on the browser on the front-end. Such as Grunt or Gulp, which are both Node-based tools.
 
-######When people talk about NPM, they could be talking about:
+###### When people talk about NPM, they could be talking about:
 
 * The NPM website (which lists the packages/modules)
 * The registry itself - basically a massive database of information about packages that people are sharing
 * The NPM client - installed on your computer, used to publish code up to the registry, or to install packages from the registry. 
 
 
-##2 key NPM modules - Babelify and Browserify
+## 2 key NPM modules - Babelify and Browserify
 
 <http://egorsmirnov.me/2015/05/25/browserify-babelify-and-es6.html>
 
@@ -268,7 +268,7 @@ NPM started as the Node Package Manager after all, so you'll find lots of module
 
 <https://www.quora.com/What-exactly-do-the-tools-Browserify-and-Babelify-actually-do-eg-in-conjunction-with-gulp>
 
-####Browserify further notes
+#### Browserify further notes
 
 `Browserify is a node project that will allow us to use common.js for our client-side javascript as well.` 
 
@@ -368,25 +368,25 @@ https://github.com/substack/node-browserify/wiki/list-of-transforms
 There is a big list of various Browserify transforms. We are going to use babelify in order to transform our ES6 code to ES5 version. This ES5 version (with require statements) will be processed by Browserify later.
 
 
-##Babelify 
+## Babelify 
 
 So Babelify takes ES6 code and compiles it to ES5 so it can run in browsers that don't support ES6. So it's like a shiv. 
 
 According to Babelify's NPM entry <https://www.npmjs.com/package/babelify>, there are no Babelify plugins included by default, and for it to be useful, you need to include some presets/plugins. 
 
 
-##ESLint
+## ESLint
 You install ESLint via NPM. It's just a lint to make code more consistent and to avoid bugs. You simply install ESLint via NPM, & on a project basis you set up an ESLint config file (.eslintrc)- this performs a local installation of ESLnt and it's plugins. You can install ESLint globally but you'd also need to install any plugins globally. 
 
 <http://eslint.org/docs/user-guide/getting-started>
 
 
 
-##ES6
+## ES6
 
 
 
-##Gulp
+## Gulp
 
 <https://css-tricks.com/gulp-for-beginners/>
 
@@ -407,7 +407,7 @@ Gulp is often referred to as a build tool as it's used for running the tasks req
 
 Gulp runs faster than Grunt, and it's configurations tend to be shorter and simpler than Grunt. 
 
-####Setting up a workflow with Gulp
+#### Setting up a workflow with Gulp
 
 
 Here's an example of how you'd set up a workflow in Gulp... 
@@ -432,14 +432,14 @@ The `package.json` file stores information about your project, such as the `depe
 As well as Gulp being added as a dev dependency in package.json, Gulp creates a node_modules file, and a Gulp folder within this. 
 
 
-####Determine a folder structure 
+#### Determine a folder structure 
 
 Gulp can work with any folder structure, but it's good to map this out at the start. 
 
 In <https://css-tricks.com/gulp-for-beginners/> he created a dist/ folder to contain all of his optimised files for the production site. 
 
 
-####Gulpfile.js
+#### Gulpfile.js
 
 Gulpfile.js stores all of your Gulp configurations. 
 
@@ -462,7 +462,7 @@ Note that whatever you call the task-name, you can run this in the command line 
 
 FINISH THESE!!! 
 
-####Preprocessing with Gulp
+#### Preprocessing with Gulp
 
 
 
