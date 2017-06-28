@@ -15,13 +15,13 @@ When it comes to adding goals, e.g. how many people make it through to the thank
 
 We used one of the goal templates (newsletter sign ups I think) rather than doing a custom one from scratch. Even though the name of the goal template didn't match precisely with our actual goal, it worked fine.. 
 
-####Testing in GA
+#### Testing in GA
 
 Rather than testing click events heavily in GA, it's best to use the Chrome GA debugger plugin, and you can see from that if the events etc. are getting fired. 
 
 It was worth checking in the GA dashboard for the email share button events though, as a message was only being displayed for a split second in the console for that one. Upon checking the GA dashboard it showed those events were clicking through just fine.
 
-####How the share buttons worked in Thatchers & registered in GA
+#### How the share buttons worked in Thatchers & registered in GA
 
 Rather than including any fancy widgets (e.g. with a share count), I just used Twitter intent and Facebook sharer hrefs and a mailto link for email, with custom social svg icons.
 
