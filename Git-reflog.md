@@ -10,5 +10,5 @@ You don't need to do git commit again.
 
 In my case I just needed to force push again
 
-	git push origin master -f
+	e.g. // if pushing to master... git push origin master -f
 	
