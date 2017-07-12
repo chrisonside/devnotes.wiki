@@ -45,7 +45,7 @@ I.e. ignore everything inside the /app/cache folder, except for the empty .keep 
 
 To avoid the user having to re-download static files (such as videos, images, js, css, web fonts etc.), we can cache these files on their browser for longer periods. 
 
-##Gotchas:
+## Gotchas:
 
 * You need to rename static files if you update them or the cached file will continue to display (unless the cache expiration date for that file has passed). 
 * So add cache busters to JS and CSS files (automatically via Gulp), and if you want to update a video or image in a WADE article, you'll need to give the new video or image a different name to the original file.
