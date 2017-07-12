@@ -84,7 +84,31 @@ In terms of ordering, `tabindex="2"` will be directed to before `tabindex="5"`
 
 ### When to add focus behaviour
 
-* Whilst it's tempting for devs considering screen reader accessibility, to wonder if adding tabindex to seemingly important page elements (e.g. like headers) might help users, but this is counter productive. 
+* Whilst it's tempting for devs (who are considering screen reader accessibility) to wonder if adding tabindex to seemingly important page elements (e.g. like headers) might help users, but this is counter productive. 
 * Normally it's only helpful to add focus behaviour to interactive controls (e.g. buttons, tabs, dropdowns, or anything the user might provide input to)
 * Screenreader users have different ways to explore non-interactive content, so don't worry about that.
 * Basically, if you're about to add a tabindex, stop and think, 'is this something the user is going to interact with?'. If the answer is that is 'no', apart from a few caveats (below), don't use tabindex.
+
+###Managing Focus
+
+***Whilst as a general rule you shouldn't add tabindex to regular site content, there is a couple of exceptions to this, when you are manipulating the page in response to a user action.*** 
+
+1. If someone clicks on a nav item and the page does an animated scroll to that section. 
+2. Or if you're building a single page web app and clicking on one of the navigation tabs changes the content of the page (without doing a full page refresh).
+
+In both examples, you want to follow the `Managing Focus` process:
+* pick an appropriate header
+* give it tabindex="-1" (so it doesn't appear in the natural tab order)
+* and call its focus method after the user has taken their action.
+
+>Managing Focus is a vital process that keeps the user's interactive context in sync with the visual representation of the site. 
+
+So take example 2 above, where clicking a nav item changes the content of the page. 
+* So you could pick one heading inside each of the alternating content blocks, and give the picked header a tabindex="-1", so it's not in the natural tab order.
+Then in your your JS you could:
+* listen for clicks on the nav items
+* tell the page content to update accordingly
+* and then call the focus method of the header within that page content
+* As we are managing focus, it means that the user can now jump down into the freshly appearing content and have easy access to the links within that tab's content, as opposed to having to tab through all of the nav items and faffing around before being able to access the new content's links and interactive elements.
+
+Note that the example above would create a focus ring around the header as they tab - you can remove this focus ring on the header though via simple styling.
