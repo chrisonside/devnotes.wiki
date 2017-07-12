@@ -111,7 +111,7 @@ Once you've made the above changes in your project:
 * If the user returns to a page within 5 minutes, they'll see the cached version of the page.
 * Otherwise, the max-age will have expired, and a new request will be made to CloudFront. 
 
-#####If a request is made to CloudFront, but it doesn't have that page (or it does, but the 10 mins max age has expired)
+##### If a request is made to CloudFront, but it doesn't have that page (or it does, but the 10 mins max age has expired)
 
 * CloudFront makes a request to our app.
 * Our app.php file fetches the twig files from the app/cache folder. 
