@@ -19,13 +19,13 @@ So my theory is that even if W spits out JSON, a Symfony Response object is crea
                 'competition' => $app['data']->brand[0]
             ));
 
-######To view the Symfony Response object in JSON format within app.php
+###### To view the Symfony Response object in JSON format within app.php
 
 ...you just json_encode() it:
  
 	json_encode($app['data']);
 	
-#####But more likely, you'll want to return data in JSON format to the view
+##### But more likely, you'll want to return data in JSON format to the view
 
 In this case, you don’t need to json_encode() the Symfony response object first - you just simply use the Silex JSON function, which I assume converts the Symfony response object to JSON. If you’ve called this Silex route via AJAX, you’d just parse the returned JSON data in the success function of your AJAX call on the client side.
 
