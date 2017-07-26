@@ -1,27 +1,20 @@
-So when calling 'W' (our headless CMS API) from app.php, W returns data in JSON format.
+If you call WADE from app.php, WADE returns JSON. 
 
-We were unclear on exactly what happens then in app.php, as var_dumping the returned data in app.php shows it to be an object as opposed to a JSON string:
+However, if you `var_dump($app['data'])` that data in your Silex app.php, it doesn't look much like JSON, even though when you run a PHP function to test if it is JSON, it says it is. 
 
-	// result is 'Object'
-	var_dump(gettype($app['data’]));
-	
-And if you var_dump that object it's laid out like a PHP object. 
+We wondered if this was just how the Silex debugger outputted the results, but my theory after reading around was:
 
-Reading around on how Silex handles data, this stood out: 
-	
->do you remember the cardinal rule of controllers? A controller always returns a Symfony Response object.
-	
-So my theory is that even if W spits out JSON, a Symfony Response object is created.  You can then inspect or manipulate that object, or simply return it to the view. E.g. 
+>…do you remember the cardinal rule of controllers? A controller always returns a Symfony Response object.
 
-	if($app['data']->brand[0]->trialLive)...
-	
-	return $app['twig']->render('finished.twig', array(
-                'competition' => $app['data']->brand[0]
-            ));
+So.... even if WADE spits out JSON, I'm guessing a Symfony response object is created. This is backed up by:
+
+```var_dump(gettype($app['data'])) /// result is Object```
+
+So we now have a Symfony response object which we can manipulate or return to the view (for outputting object properties in Twig):
 
 ###### To view the Symfony Response object in JSON format within app.php
 
-...you just json_encode() it:
+...you just json_encode() it and var dump it out:
  
 	json_encode($app['data']);
 	
