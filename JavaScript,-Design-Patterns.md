@@ -1,7 +1,7 @@
 
 <https://scotch.io/bar-talk/4-javascript-design-patterns-you-should-know>
 
-###Module Pattern
+### Module Pattern
 
 A very common pattern for keeping pieces of code encapsulated and independent of other components. A great way to structure your code. 
 
@@ -51,7 +51,7 @@ Then if you run:
 	console.log( loginWithPassword.password ) // undefined
 
 
-###Revealing Module Pattern
+### Revealing Module Pattern
 
 This is a variation on/descendant of the Module Pattern. 
 
@@ -102,7 +102,7 @@ Public object members which refer to private variables are also subject to the n
 
 As a result of this, modules created with the Revealing Module pattern may be more fragile than those created with the original Module pattern, so care should be taken during usage.`
 
-###Prototype design pattern
+### Prototype design pattern
 
 The Prototype design pattern relies on the JavaScript prototypal inheritance.
 
@@ -154,7 +154,7 @@ You can also extend functions on the prototype with different syntax if you want
 	
 	// Looks like we are creating an object on the tennisRacket prototype, whose properties are functions. 
 	
-###Revealing Prototype Pattern
+### Revealing Prototype Pattern
 
 The Revealing Prototype Pattern returns an object literal, and so provides encapsulation with public and private members. 
 
