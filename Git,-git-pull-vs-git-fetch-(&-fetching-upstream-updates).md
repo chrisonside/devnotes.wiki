@@ -1,4 +1,4 @@
-###git pull
+### git pull
 
 `Git pull completes a git fetch, and then automatically does a git merge`. 
 
@@ -6,7 +6,7 @@
 	
 With git pull, it's context sensitive, so Git merges any pulled commits into the branch you're currently working in (without letting you review them first) - this can lead to conflicts.
 
-###git fetch
+### git fetch
 
 `Whereas if you just do a git fetch then you'd need to do the git merge step manually`.
 
@@ -28,7 +28,7 @@ Useful quote on git fetch from <http://stackoverflow.com/questions/292357/what-a
 
  
 
-###Process for fetching upstream updates
+### Process for fetching upstream updates
 
 As per <http://stackoverflow.com/questions/7244321/how-do-i-update-a-github-forked-repository>
 
