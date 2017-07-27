@@ -1,4 +1,4 @@
-#3d in the browser
+# 3d in the browser
 
 So computers have a CPU and a GPU.
 
@@ -8,7 +8,7 @@ There are various techniques to use the GPU for smoother animations in CSS.
 
 And nowadays the browser can access the GPU using WebGL for 3d processing. 
 
-##WebGL
+## WebGL
 
 * webGL is hard to use in its raw form
 * has not great documentation!
@@ -20,7 +20,7 @@ So the openGL tech is now in the browser via webGL.
 
 The 3d effect of webGL is like in video games where frames are rendered at 30-60 frames per second and everything has to happen in realtime. 
 
-##Three.js
+## Three.js
 
 Three.js is just one of the frameworks available which makes webGL easier to work with - otherwise you'd have to code webGL in its pure form, which is tricky. 
 
@@ -33,7 +33,7 @@ Other key components include:
 * A mesh for geometry (so you'd likely have the mesh file in a models folder in your project) which you'd generate and export via something like Blender)
 * Orbit controls (unless you have very specific camera controls that you want to build out, you should avoid writing this orbit controls code yourself - Three.js provides orbit controls and for simplictiy, best to use those.  )
 
-#####Blender
+##### Blender
 
 Blender is a free 3D modelling application
 
