@@ -55,7 +55,13 @@ Homebrew is written in the Ruby programming language and targets the version of 
 A command line tool for getting or sending files using URL syntax. Since cURL uses libcurl, it supports a range of common Internet protocols, including HTTP, HTTPS, FTP, SMTP etc.
 
 ## MAMP
-MAMP installs a local server environment in a matter of seconds on your computer. It comes free of charge, and is easily installed. MAMP will not compromise any existing Apache installation already running on your system. You can install Apache, PHP and MySQL without starting a script or having to change any configuration files
+MAMP installs a local server environment in a matter of seconds on your computer. It comes free of charge, and is easily installed. MAMP will not compromise any existing Apache installation already running on your system. You can install Apache, PHP and MySQL without starting a script or having to change any configuration files.
+
+>Server programs, when addressed via the network, need to be assigned to a certain network port. This way, multiple server programs may run on one server machine. Every service has a default port: The Apache web server typically uses port 80, the MySQL database server utilises port 3306. 
+These ports are configurable. The default configuration for MAMP uses ports 8888 and 8889, and 7888. That way, the MAMP servers can run alongside other servers installed on your Mac. Should ports 7888, 8888 or 8889 be in use by a different application, please change the values accordingly.
+
+So when I run the MAMP servers, I can see the projects in my MAMP folder `/applications/MAMP/htdocs` at `http://localhost:8888`.
+
 
 ## SQL Server 
 
