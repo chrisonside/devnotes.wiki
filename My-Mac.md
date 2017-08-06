@@ -1,4 +1,4 @@
-#My Mac
+# My Mac
 
 I've installed:
 
@@ -22,7 +22,7 @@ Note:
 
 
 
-##Node.js and NPM
+## Node.js and NPM
 
 NPM is a package manager of Node.js.
 
@@ -34,7 +34,7 @@ NPM is a package manager of Node.js.
 	N.b. I used echo $PATH to check that the directory was in my $PATH 
 
 
-##Firebase CLI 	
+## Firebase CLI 	
 
 After installing Node, I could install `Firebase tools`, which requires node.js. I just ran the following to get the Firebase CLI. 
 	
@@ -43,25 +43,25 @@ After installing Node, I could install `Firebase tools`, which requires node.js.
 	
 	npm install -g firebase-tools
 
-##HomeBrew
+## HomeBrew
 Homebrew is a free and open-source software package management system that simplifies the installation of software on Apple's OS X operating system.
 
 Homebrew is written in the Ruby programming language and targets the version of Ruby that comes installed with the OS X operating system. It is by default installed into /usr/local and consists of a core git repository, allowing users to update Homebrew in the same way the latest code would be pulled down into a source repository.
 
-##cURL 
+## cURL 
 
 (via the cURL website, and then looking at <https://www.youtube.com/watch?v=M0HDsZFQyGo>).
 
 A command line tool for getting or sending files using URL syntax. Since cURL uses libcurl, it supports a range of common Internet protocols, including HTTP, HTTPS, FTP, SMTP etc.
 
-##MAMP
+## MAMP
 MAMP installs a local server environment in a matter of seconds on your computer. It comes free of charge, and is easily installed. MAMP will not compromise any existing Apache installation already running on your system. You can install Apache, PHP and MySQL without starting a script or having to change any configuration files
 
-##SQL Server 
+## SQL Server 
 
 Stupidly, I also downloaded `SQL Server`, although this had already been done by MAMP. If I start my SQL server manually in the command line, this crashes my local host as it clashes with MAMPs version! 
 
-##Composer
+## Composer
 
 <https://getcomposer.org/doc/00-intro.md>
 
@@ -101,7 +101,7 @@ The first command downloads the composer.phar file to your computer. The second 
 	
 	composer
 	
-##Cake PHP
+## Cake PHP
 
 For my cakePHP set up, I needed to add a database to my SQL Server, and then update the cakePHP database config file, to insert the database name. 
 
@@ -128,5 +128,5 @@ PHP is pre-installed on Macs, however, to get cakePHP working, I needed to use t
 
 The final condition to satisfy cakePHP was to install the cake debug plugin. I followed these guidelines <http://stackoverflow.com/questions/15124398/how-to-install-debugkit-on-cakephp> - but then ultimately had to drag the newly pulled in (via composer) plugin from the plugin folder to the app/plugin folder in my cake project. 
 
-##SASS
+## SASS
 `SASS` has a `Ruby` dependency, but luckily Ruby comes pre-installed on Macs. Ruby uses Gems to manage its various packages of code, such as Sass. Just follow this to get it installed <http://sass-lang.com/install> 
