@@ -70,3 +70,141 @@ It sounds like you can get the renderer's compositor to use the GPU to perform i
 
 >As composite level changes are the most performant, the only properties that should ever be changed are those that ONLY TRIGGER COMPOSITING - i.e. Opacity and Transform.
 
+### Gotchas
+
+[Great Paul Lewis article](https://developers.google.com/web/fundamentals/performance/rendering/stick-to-compositor-only-properties-and-manage-layer-count>)
+
+>Compositing is where the painted parts of the page are put together for displaying on screen. 
+There are two key factors in this area that affect page performance: the number of compositor layers that need to be managed, and the properties that you use for animations.
+
+He says to: 
+
+* Stick to `transform` and `opacity` changes for animations
+* Promote moving elements with `will-change` or `translateZ`
+* Only promote when necessary - over promotion will kill performance as layers require memory and management
+
+**The reason opacity and transform are the only properties that should be changed for animation purposes, is that they are only triggering composting, as opposed to re-paint or re-layout too.**
+
+The challenge is to think of creative ways you can use transform and opacity, to achieve the animation affect you want, avoiding the need for anything that causes a re-layout or re-paint.
+
+E.g. so instead of adding class that changes left position of a div by 10px, it's much better to apply a class that changes position via `transform: translateX(10px)`.
+
+`Note - transition is a friend of animating opacity and transform!`
+
+.div {
+transform: translateX(0px);
+position: absolute;
+transition: .4s;
+&.animated {
+transform: translateX(20px);
+}
+}
+
+###Transformation
+
+Has all kinds of possibilities, you can: 
+
+* position an element
+* scale it
+* rotate it
+* skew it
+* apply 3d matrix transformation
+
+###Opacity
+
+Changing the `opacity is way more performant that changing display or visibility properties`.
+
+Again `transition is used`, as well as `pointer-events`. 
+
+.mobile-menu {
+opacity: 1;
+transition: .2s;
+&.is-closed {
+opacity: 0;
+pointer-events: none; 
+}
+}
+
+See <https://blog.algolia.com/performant-web-animations/> for great example she gave of getting nice box shadow effects by altering the opacity of a psuedo element that contains a box-shadow.
+
+##Forcing promotion
+
+As per the Paul Lewis article, you can manually promote elements to their own compositer layer, `telling the browser to keep an eye out for an element that will change`, and helping ensure the element is always painted and ready.
+
+As well as telling the browser to keep an eye out for our elements that will need a little help in their transform or opacity animations, you can promote any element that might change/animate in some manner that will be paint expensive (e.g. if you have a position: fixed sticky header, or if you use overflow: scroll - both are very expensive as they trigger layout, paint and compositing). You might for example see position fixed elements shimmer or flicker as user scrolls - this can be reduced by promoting that element.
+
+####will-change
+
+Previously devs used to trick the browser into promoting elements to a new compositer layer via `backface-visibility: hidden;` or `transform: translate3d(0,0,0)`.
+
+`Now though, browsers have an explicit property to give the browsers heads up as to what kind of optimizations will be needed ahead of time, so that they are ready when the animation comes`. 
+
+You can provide a value/values for the property that will change, or `auto` is helpful as it says to just apply the default standard optimisations.
+
+.div {
+will-change: auto;
+}
+
+or you could have: 
+
+.div {
+will-change: 'transform, opacity';
+}
+
+As Paul Lewis says, will-change optimisations are resource heavy - `will-change implies an element is always moments from changing` - so don't overuse it or your performance will nosedive, especially on mobile!
+
+#CSS (declarative) Vs JavaScript (imperative) animations
+
+Generally speaking, CSS animations are the more performant option. 
+
+CSS animations are declarative - you tell the browser what to do, and it knows the full extent of the animation, including the end point. This allows the browser to make optimisations. 
+
+(Unlike JavaScript), CSS animations run off the main thread, and so aren't blocking more important work occurring.
+
+`Best thing to do currently is to toggle classes in JS, that harness declarative animations in CSS.`
+
+###Keyframes & CSS animations
+
+As above, CSS animations are declarative - you tell the browser what to do, and it knows the full extent of the animation, including the end point. This allows the browser to make optimisations. 
+
+You can create some very cool animation effects that give you more control over the timing, iteration and so on, by using Keyframes in combination with CSS animations. 
+
+So in this example she was still animating the transform property, but fine tuning the animation using Keyframes. You can use JS to apply the class that kickstarts the keyframe. From <https://blog.algolia.com/performant-web-animations/>:
+
+@keyframes spin {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+.box {
+   animation-name: spin;
+   animation-duration: 3ms;
+   animation-iteration-count: infinite;
+   animation-timing-function: linear;
+}
+
+###Imperative Animations (i.e. JS)
+
+Imperative Animations tell the browser `how` to perform the animation.
+
+JS animations are run on the main thread though - as a result they are more likely to drop frames, and are generally less performant.
+
+You'd maybe consider using JS animations `where CSS animations would grow too unwieldy or when more control is needed`. <https://blog.algolia.com/performant-web-animations/>
+
+If you do choose JS animations, you do have options to allow the browser to optimize for performance:
+
+`requestAnimationFrame` - `the setTimeout of the modern age` - a native API for running an animation that will theoretically be called at 60 FPS - `however in practice it requests animation drawings at the next available opportunity - there is no set interval. The browser optimizes by grouping changes into a single repaint, saving on CPU cycles`. <https://blog.algolia.com/performant-web-animations/>
+
+Paul Lewis - `requestAnimationFrame handles the visual updates at the most convenient time for the browser`.
+
+requestAnimationFrame can be called recursively, and you `should consider using it for performance intensive events like scroll or resize, as opposed to binding directly to the scroll or resize event` - this is what Nicola was talking about when we discussed the new content hub that would listen for the scroll event and fade in pictures accordingly. 
+
+Follow this blog by Paul Lewis to see how the above should be done <https://www.html5rocks.com/en/tutorials/speed/animations/>
+
+
+
+
+###Web Animations API
+
+Bleeding edge stuff currently, but will likely be a key player in future. Allows you to `harness the performance of CSS, within JS`.
+
+
