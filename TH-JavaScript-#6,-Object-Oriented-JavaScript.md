@@ -1,4 +1,4 @@
-##Treehouse - Object Oriented JavaScript
+## Treehouse - Object Oriented JavaScript
 
 This course on objects covers:
 
@@ -46,7 +46,7 @@ Objects in our programming allow us to model things that we have & use in real l
 1. State 
 2. Behaviour
 
-####State & Behaviour
+#### State & Behaviour
 
 `So the state of an object is stored in its properties, and an objects behaviour is stored in its methods.`
 
@@ -63,7 +63,7 @@ e.g. when you use methods like getElementById on the document object, you don't 
 
 Similar with a radio, you know that to change the station, you move the dial, but you don't know (or need to know) exactly how the radio is doing it. `The method as to how to change the radio station has been exposed to you, and that's all you need to know`.
 
-##Object literals
+## Object literals
 
 All key names are strings, but you don't need quote marks around them as the javaScript interpreter is clever enough to interpret the keys as strings anyway, as long as they are valid variable names. 
 
@@ -79,7 +79,7 @@ Note that if you do have a key that has spaces or starts with a special characte
 
 But wise to stick to valid variable names for your keys!! Then you can use shorter dot notation syntax and won't have to worry about quote marks. 
 
-##Adding a method to an object
+## Adding a method to an object
 
 var dice = {
 	roll: function(){
@@ -125,7 +125,7 @@ Another example:
 		}
 	}
 	
-####Altering the state of our objects
+#### Altering the state of our objects
 
 This could be the beginnings of a calculator: 
 
