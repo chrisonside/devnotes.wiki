@@ -116,7 +116,7 @@ There are issues with the code above:
 * As we aren't using ES6's let and const, we are in the realms of function scope (as opposed to block scope). 
 * And so var button and var buttonName are being declared in the global scope
 * That's bad practice for one, but it also means that everytime the event handler tries to log out the buttonName, it'll reach out into the global scope, and will grab the latest version of whatever the buttonName variable is up to. 
-* The end result being that each of your buttons will log out the same thing when clicked, even if they have different innerHTML..
+* The end result being that each of your buttons will log out the same thing when clicked ('third'), even if they have different innerHTML..
 
 The solution would be a closure: 
 
