@@ -94,10 +94,10 @@ JS libraries like jQuery, Underscore.js etc. use closures to prevent variable co
 
 So in this predicament:
 
-//html
-<button>first</button>
-<button>second</button>
-<button>third</button>
+	//html
+	<button>first</button>
+	<button>second</button>
+	<button>third</button>
 
 	var buttons = document.getElementsByTagName('button');
 	
