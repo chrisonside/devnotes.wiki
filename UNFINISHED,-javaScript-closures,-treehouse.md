@@ -88,11 +88,16 @@ They are used all over the place, such as:
 
 JS libraries like jQuery, Underscore.js etc. use closures to prevent variable conflicts.
 
-The module pattern is used for distributing javascript modules, and this is based around closures!
+**The module pattern (which we use at work) is used for distributing javascript modules, and this is based around closures.**
 
-2). In for loops... 
+2). For loops... 
 
-So in this predicament: 
+So in this predicament:
+
+//html
+<button>first</button>
+<button>second</button>
+<button>third</button>
 
 	var buttons = document.getElementsByTagName('button');
 	
