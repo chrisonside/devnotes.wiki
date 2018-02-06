@@ -1,10 +1,10 @@
-#JavaScript hoisting
+# JavaScript hoisting
 
 This relates to how the JavaScript Interpreter works when it comes to JavaScript Hoisting...
 
 >Hoisting is the JavaScript interpreter's action of moving all variable and function declarations to the top of the current scope. However, only the actual declarations are hoisted. Any assignments are left where they are. <https://www.sitepoint.com/back-to-basics-javascript-hoisting/>
 
-###Variable declarations get hoisted
+### Variable declarations get hoisted
 
 So first thing is to differentiate between `declaring a variable`:
 
@@ -18,7 +18,7 @@ And `initializing a variable`:
 
 **All variable declarations are hoisted (lifted and declared) to the top of the function (if defined in a function), or the top of the global context, if outside a function.**
 
-###What is not hoisted
+### What is not hoisted
 
 It is important to know that ***only variable declarations are hoisted to the top, not variable initialization/assignments*** (when the variable is assigned a value). So:
  
@@ -30,7 +30,7 @@ So if you had the folllowing, only the var myFunction part would be hoisted:
 
 	var myFunction = function () {}.
 
-###Pecking order
+### Pecking order
 
 Function declaration overrides variable declaration when they are hoisted. 
 
@@ -58,7 +58,7 @@ However, function declaration doesn’t override variable assignment.
 
 **In strict mode, an error will occur if you assign a variable a value without first declaring the variable. Always declare your variables.**
 
-##The way the JavaScript interpreter works…
+## The way the JavaScript interpreter works…
 
 [javascriptissexy.com article on hoisting](http://javascript.info/tutorial/initialization http://javascriptissexy.com/javascript-variable-scope-and-hoisting-explained/)
 
@@ -87,7 +87,7 @@ So the below would result in:
 
 	var g = function(arg) { alert(‘function expression working’); }
 
-#####Assignments only happen when the execution reaches them
+##### Assignments only happen when the execution reaches them
 
 	// So if we ran these commands before the code below:
 	alert(a in window) // true, because window.a exists  
@@ -103,7 +103,7 @@ So the below would result in:
 
 	// After the assignments, a becomes 5 and g becomes a function
 
-#####What about if you forget the var keyword when declaring a variable
+##### What about if you forget the var keyword when declaring a variable
 
 The interpreter won’t see it at the variable instantiation stage....
 
@@ -115,7 +115,7 @@ The interpreter won’t see it at the variable instantiation stage....
 
 So omitting the var keyword, means that in the variable instantiation stage, the variable is not declared. However, once the script executes and the variable is assigned a value, the javascript interpreter looks up the scope chain until it finds the variable in question, and if it doesn’t find a match, it hits the global scope and creates a variable (i.e. window.a in the case above) http://stackoverflow.com/questions/1470488/what-is-the-purpose-of-the-var-keyword-and-when-to-use-it-or-omit-it
 
-###Function variables
+### Function variables
 
 >When functions actually run, on every function call, the new LexicalEnvironment is created and populated with arguments, variables and nested function declarations.
 
